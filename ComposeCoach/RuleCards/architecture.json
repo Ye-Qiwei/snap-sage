@@ -1,0 +1,951 @@
+{
+ "schemaVersion": 1,
+ "scene": "architecture",
+ "language": "zh-Hans",
+ "sources": {
+  "s_163_street": "https://c.m.163.com/news/a/KS8T4UBG0518B7IM.html",
+  "s_adobe_geometry": "https://www.adobe.com/jp/learn/lightroom-cc/web/jp-fixed-perspective-photo",
+  "s_allabout_bldg": "https://allabout.co.jp/gm/gc/429424/",
+  "s_bili_street": "https://www.bilibili.com/opus/1212210495913721861",
+  "s_douban_10": "https://douban.com/note/639285148/",
+  "s_lixil_arch": "https://cms.lixil-reformshop.jp/cgi-bin/mt/manage/assets/pdf/case/case_photograph_base.pdf",
+  "s_pcc_skill": "https://github.com/erichowens/some_claude_skills (photo-composition-critic, MIT)",
+  "s_softbank_comp": "https://www.softbank.jp/sbnews/entry/20231129_03",
+  "s_toutiao_smallman": "https://www.toutiao.com/zixun/7535278227456165914",
+  "s_zhihu_landscape": "https://www.zhihu.com/tardis/jm/ans/2053586469546209474",
+  "s_zhihu_street_fg": "https://www.zhihu.com/tardis/jm/art/2054316190005302970"
+ },
+ "cards": [
+  {
+   "id": "architecture.verticals.converge",
+   "category": "垂直线",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "别仰拍：竖线会往里倒",
+   "trigger": {
+    "when": "手机向上倾斜拍楼，竖线向中间汇聚，楼像要往后倒",
+    "detect": "device+llm",
+    "deviceRule": "verticalsConverge"
+   },
+   "action": {
+    "type": "level|stepBack",
+    "text": "把手机端平不要仰，后退几步把整栋楼拍进来；要么就大角度仰拍"
+   },
+   "why": "建筑照的基本功是竖线竖直；小角度仰拍最像失误",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg",
+    "s_adobe_geometry"
+   ]
+  },
+  {
+   "id": "architecture.verticals.fit",
+   "category": "垂直线",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "楼拍不全",
+   "trigger": {
+    "when": "端平之后楼顶被切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 0.5
+    },
+    "text": "再后退几步，或者换 0.5×（注意边缘会拉伸）"
+   },
+   "why": "后退比仰拍更能保持竖线直",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.level",
+   "category": "垂直线",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "横线要平",
+   "trigger": {
+    "when": "手机左右倾斜，屋檐、窗台是斜的",
+    "detect": "device",
+    "deviceRule": "horizon"
+   },
+   "action": {
+    "type": "level",
+    "text": "把手机转正，让最长的横线和画面平行"
+   },
+   "why": "建筑的横平竖直一歪就很明显",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.symmetry.center",
+   "category": "对称",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "对称建筑站到中轴线上",
+   "trigger": {
+    "when": "建筑左右对称，但机位偏了一点，两边不一样宽",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "左右挪到正中，让建筑中轴线和画面中线重合"
+   },
+   "why": "差一点对称最难看；要么完全对称，要么明显斜拍",
+   "priority": 4,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.angle.corner",
+   "category": "透视",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "从一角斜着拍出立体感",
+   "trigger": {
+    "when": "正对一面平平的墙，看起来像平面图",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "走到建筑的一角，约 45° 斜着拍，让两个立面都入画"
+   },
+   "why": "两面墙一起出现，建筑才有体积",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "architecture.ultrawide.distort",
+   "category": "镜头",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "0.5× 边缘的楼被拉歪",
+   "trigger": {
+    "when": "用 0.5× 拍，画面边缘的建筑明显拉伸、倾斜",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "zoom|stepBack",
+    "params": {
+     "zoom": 1
+    },
+    "text": "能后退就后退换 1×；必须用 0.5× 时把重要的建筑放中间"
+   },
+   "why": "超广角边缘变形最严重",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_adobe_geometry"
+   ]
+  },
+  {
+   "id": "architecture.detail.tele",
+   "category": "细节",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "用 2× 拍细节和重复图案",
+   "trigger": {
+    "when": "整栋楼很普通，但窗户、瓦片、栏杆有好看的重复图案",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "换 2×，只拍一段重复的图案"
+   },
+   "why": "截取局部更有设计感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_landscape"
+   ]
+  },
+  {
+   "id": "architecture.pattern.fill",
+   "category": "细节",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "重复图案要撑满画面",
+   "trigger": {
+    "when": "拍重复图案，但边缘露出了天空或别的东西",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward|zoom",
+    "text": "走近一点或用 2×，让图案铺满整个画面"
+   },
+   "why": "图案延伸到画外，才有无限重复的感觉",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "architecture.clutter.front",
+   "category": "环境",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "避开前面的车、围挡、垃圾桶",
+   "trigger": {
+    "when": "建筑前面停着车、施工围挡、垃圾桶",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|raiseCamera",
+    "text": "横移找没有遮挡的角度，或把手机举高一点越过它们"
+   },
+   "why": "前景杂物会挡住建筑底部，也显得乱",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_lixil_arch"
+   ]
+  },
+  {
+   "id": "architecture.clutter.wires",
+   "category": "环境",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "避开电线",
+   "trigger": {
+    "when": "电线横穿建筑或天空",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "横移几步换个角度"
+   },
+   "why": "电线会把画面切得很乱",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "architecture.sky.white",
+   "category": "光线",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "天空过曝发白",
+   "trigger": {
+    "when": "天空一片白，建筑轮廓和天空分不开",
+    "detect": "device",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter|aimDown",
+    "text": "点一下天空测光；阴天就少拍天空"
+   },
+   "why": "白天空会让建筑看起来发灰",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.light.shade_side",
+   "category": "光线",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "拍受光的一面",
+   "trigger": {
+    "when": "建筑正面完全在阴影里，背后的天空很亮",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换到被阳光照到的一面拍"
+   },
+   "why": "逆光的立面会发黑、没有细节",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.frame.arch",
+   "category": "构图",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "透过门洞、拱门框住建筑",
+   "trigger": {
+    "when": "附近有拱门、廊柱、树枝能当画框",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|moveSideways",
+    "text": "后退到门洞里，让它框住远处的建筑"
+   },
+   "why": "画框能把注意力收拢到主体",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_comp",
+    "s_zhihu_street_fg"
+   ]
+  },
+  {
+   "id": "architecture.scale.person",
+   "category": "尺度",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "加一个人表现建筑的大",
+   "trigger": {
+    "when": "宏伟的建筑看不出有多大",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "画面里有人经过时，让人出现在建筑脚下当参照"
+   },
+   "why": "人是最熟悉的尺度参照",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman"
+   ]
+  },
+  {
+   "id": "architecture.interior.level",
+   "category": "室内",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "室内：手机放胸口高度、端平",
+   "trigger": {
+    "when": "室内拍摄时手机朝上或朝下倾斜，墙角和门框是斜的",
+    "detect": "device+llm",
+    "deviceRule": "verticalsConverge"
+   },
+   "action": {
+    "type": "level|lowerCamera",
+    "text": "手机放在胸口高度，前后都不要倾斜"
+   },
+   "why": "室内竖线最多，一歪就显得房间变形",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_lixil_arch"
+   ]
+  },
+  {
+   "id": "architecture.interior.corner",
+   "category": "室内",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "室内站在角落拍对角线",
+   "trigger": {
+    "when": "正对一面墙拍，房间显得很窄",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|zoom",
+    "params": {
+     "zoom": 0.5
+    },
+    "text": "站到房间的一个角落，对着对角线拍，可以用 0.5×"
+   },
+   "why": "对角线视角能拍出房间的纵深",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_lixil_arch"
+   ]
+  },
+  {
+   "id": "architecture.interior.tidy",
+   "category": "室内",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "室内先收拾杂物",
+   "trigger": {
+    "when": "画面里有电线、垃圾桶、杂乱的桌面、拖鞋",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "先把杂物收起来、椅子摆正再拍"
+   },
+   "why": "杂物会让空间显得乱和小",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_lixil_arch"
+   ]
+  },
+  {
+   "id": "architecture.interior.window",
+   "category": "室内",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "窗外过曝、室内太暗",
+   "trigger": {
+    "when": "窗户一片白，室内又暗",
+    "detect": "device+llm",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下室内亮度中等的地方测光；可以背对窗户拍"
+   },
+   "why": "明暗反差太大时，手机只能顾一头",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_lixil_arch"
+   ]
+  },
+  {
+   "id": "architecture.reflection.glass",
+   "category": "构图",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "找倒影：水坑、玻璃幕墙",
+   "trigger": {
+    "when": "附近有水坑或玻璃幕墙能映出建筑",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "放低手机贴近水坑，或对着玻璃找完整的倒影"
+   },
+   "why": "倒影能让普通建筑多出一层趣味",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_comp"
+   ]
+  },
+  {
+   "id": "architecture.top.cut",
+   "category": "裁切",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "塔尖、屋顶别被切掉",
+   "trigger": {
+    "when": "建筑最有特点的顶部被画面上边切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 0.5
+    },
+    "text": "后退或换 0.5× 把顶部拍完整（尽量别仰拍）"
+   },
+   "why": "顶部往往是建筑最认得出的部分",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.ground.too_much",
+   "category": "构图",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "底部大片空地或马路",
+   "trigger": {
+    "when": "画面下半部分都是空空的地面",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "往前走几步或用 2×，减少地面"
+   },
+   "why": "大片空地没有信息，建筑显得小",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "architecture.signs.cut",
+   "category": "裁切",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "招牌文字别被切一半",
+   "trigger": {
+    "when": "招牌、门牌的文字被画面边缘切断",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight|stepBack",
+    "text": "移一点或后退，让文字完整，或者干脆完全移出画面"
+   },
+   "why": "半个字比没有字更扎眼",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "architecture.orientation.wide",
+   "category": "方向",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "横向宽的建筑横拍",
+   "trigger": {
+    "when": "竖拍横向展开的建筑，两边被切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "把手机横过来，以屋檐的横线为准对平"
+   },
+   "why": "横宽的建筑以水平线为主轴",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.orientation.tall",
+   "category": "方向",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "高楼竖拍",
+   "trigger": {
+    "when": "横拍高楼，楼顶被切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "把手机竖过来，以最长的竖线为准对直"
+   },
+   "why": "纵向的建筑以竖线为主轴",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.night.lights",
+   "category": "光线",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "夜景灯光过曝",
+   "trigger": {
+    "when": "夜里建筑灯光糊成一团白",
+    "detect": "device",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下最亮的灯光测光，让灯的形状出来"
+   },
+   "why": "夜景要以亮部为准，暗部黑一点没关系",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "architecture.street.structure",
+   "category": "街拍",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "先找结构做骨架",
+   "trigger": {
+    "when": "街拍画面散乱，没有线条和形状",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "先找一个有清晰线条或光影边界的背景（斑马线、楼梯、墙面阴影）站好"
+   },
+   "why": "固定的结构让画面有形式感，人只是落进去的变量",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_163_street"
+   ]
+  },
+  {
+   "id": "architecture.street.light_shadow",
+   "category": "街拍",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "强光影：压暗曝光",
+   "trigger": {
+    "when": "强烈的阳光和阴影交错，画面灰灰的",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下亮处测光，让阴影更黑、亮部的颜色更饱满"
+   },
+   "why": "压暗后光影的形状更突出",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_bili_street",
+    "s_zhihu_street_fg"
+   ]
+  },
+  {
+   "id": "architecture.street.tele_distance",
+   "category": "街拍",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "拍路人站远用 2×",
+   "trigger": {
+    "when": "街拍人物时离得太近，背景很乱",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "站远一点用 2×"
+   },
+   "why": "长焦压缩背景，画面更干净，人也更自然",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_bili_street"
+   ]
+  },
+  {
+   "id": "architecture.street.fg_frame",
+   "category": "街拍",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "用墙缝、门框做前景框",
+   "trigger": {
+    "when": "街拍画面平，只有一层",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|stepBack",
+    "text": "退到门框或墙缝后面，用它们框住街道"
+   },
+   "why": "前景框能制造层次和窥视感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_street_fg"
+   ]
+  },
+  {
+   "id": "architecture.street.edge_cut",
+   "category": "街拍",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "画面里的人别被切在边缘",
+   "trigger": {
+    "when": "主要的人物被画面左右边缘切掉一部分",
+    "detect": "device+llm",
+    "deviceRule": "faceEdgeLeft,faceEdgeRight"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头往人的方向移一点"
+   },
+   "why": "半个人在边缘像失误",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_bili_street"
+   ]
+  },
+  {
+   "id": "architecture.street.crowded",
+   "category": "街拍",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "人太多太乱：找一个主角",
+   "trigger": {
+    "when": "画面里很多人，没有主角",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "zoom|raiseCamera",
+    "params": {
+     "zoom": 2
+    },
+    "text": "用 2× 截取一两个人，或者举高手机找一个干净的角度"
+   },
+   "why": "街拍也需要一个视觉中心",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_163_street"
+   ]
+  },
+  {
+   "id": "architecture.exception.lookup",
+   "category": "例外",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "例外：大角度仰拍是刻意的",
+   "trigger": {
+    "when": "手机仰角很大（超过 30°），竖线强烈汇聚形成冲击力",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持大角度仰拍，让汇聚线对称"
+   },
+   "why": "大角度的透视是效果，不是失误",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman"
+   ],
+   "suppresses": [
+    "architecture.verticals.converge"
+   ]
+  },
+  {
+   "id": "architecture.exception.dutch",
+   "category": "例外",
+   "scenes": [
+    "architecture"
+   ],
+   "title": "例外：刻意倾斜",
+   "trigger": {
+    "when": "画面明显倾斜（超过 15°），是刻意的斜构图",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持倾斜，让主要线条从角到角"
+   },
+   "why": "大角度倾斜是风格，小角度倾斜才像失误",
+   "priority": 1,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ],
+   "suppresses": [
+    "architecture.level"
+   ]
+  }
+ ]
+}

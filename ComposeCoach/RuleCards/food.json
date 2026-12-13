@@ -1,0 +1,886 @@
+{
+ "schemaVersion": 1,
+ "scene": "food",
+ "language": "zh-Hans",
+ "sources": {
+  "s_allabout_bldg": "https://allabout.co.jp/gm/gc/429424/",
+  "s_expert_food": "https://expertphotography.com/smartphone-food-photography",
+  "s_ifanr_food": "https://www.ifanr.com/app/1003193",
+  "s_inside_food": "https://www.inside.com.tw/article/20734-iphone-taipei-foodie-share-foodie-tips",
+  "s_lixil_arch": "https://cms.lixil-reformshop.jp/cgi-bin/mt/manage/assets/pdf/case/case_photograph_base.pdf",
+  "s_makeuseof_food": "https://www.makeuseof.com/food-photography-best-smartphone-camera-angles/",
+  "s_pcc_skill": "https://github.com/erichowens/some_claude_skills (photo-composition-critic, MIT)",
+  "s_sina_food": "https://zhongce.sina.com.cn/article/view/68133",
+  "s_softbank_food": "https://www.softbank.jp/sbnews/entry/20220303_01",
+  "s_tvbs_food": "https://health.tvbs.com.tw/life/329318"
+ },
+ "cards": [
+  {
+   "id": "food.angle.flatlay",
+   "category": "角度",
+   "scenes": [
+    "food"
+   ],
+   "title": "平的食物用正上方俯拍",
+   "trigger": {
+    "when": "拍披萨、拼盘、一桌菜等平铺的食物，却从斜上方拍",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "raiseCamera",
+    "text": "把手机举到正上方，和桌面平行"
+   },
+   "why": "俯拍能完整展示平铺的食物和摆盘",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_tvbs_food",
+    "s_ifanr_food"
+   ]
+  },
+  {
+   "id": "food.angle.45",
+   "category": "角度",
+   "scenes": [
+    "food"
+   ],
+   "title": "有高度的食物用 45° 或平视",
+   "trigger": {
+    "when": "拍汉堡、饮料、蛋糕切面、叠起的松饼，却从正上方拍",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "把手机放低到约 45°，或者和食物平视"
+   },
+   "why": "有层次的食物从侧面才看得出高度和截面",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_makeuseof_food",
+    "s_inside_food"
+   ]
+  },
+  {
+   "id": "food.angle.almost_top",
+   "category": "角度",
+   "scenes": [
+    "food"
+   ],
+   "title": "要么完全俯拍，要么 45°",
+   "trigger": {
+    "when": "手机介于俯拍和 45° 之间，盘子变成椭圆又看不到侧面",
+    "detect": "device",
+    "deviceRule": "almostTopDown"
+   },
+   "action": {
+    "type": "raiseCamera|lowerCamera",
+    "text": "再往上举到正上方，或者放低到 45°"
+   },
+   "why": "中间的角度两头不讨好，看起来像随手一拍",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_makeuseof_food"
+   ]
+  },
+  {
+   "id": "food.angle.low_tall",
+   "category": "角度",
+   "scenes": [
+    "food"
+   ],
+   "title": "很高的食物用低角度",
+   "trigger": {
+    "when": "汉堡、高杯饮品、塔状甜点从上往下拍",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "把手机放到和食物差不多高，平视拍"
+   },
+   "why": "低角度强调高度和层次",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_makeuseof_food"
+   ]
+  },
+  {
+   "id": "food.clutter.table",
+   "category": "桌面",
+   "scenes": [
+    "food"
+   ],
+   "title": "清掉桌上无关的东西",
+   "trigger": {
+    "when": "纸巾、手机、钥匙、账单、空杯等杂物进了画面",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "把无关的东西移出桌面或画面"
+   },
+   "why": "干净的桌面才能突出主角",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food"
+   ]
+  },
+  {
+   "id": "food.edge.cut_plate",
+   "category": "裁切",
+   "scenes": [
+    "food"
+   ],
+   "title": "盘子被边缘切掉一小块",
+   "trigger": {
+    "when": "盘子或碗被画面边缘切掉一点点，不像刻意的裁切",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|panLeft|panRight",
+    "text": "后退或移一点把盘子完整拍进来；要切就大胆切掉一大块"
+   },
+   "why": "切一点点像失误，切一大块才像设计",
+   "priority": 3,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "food.crop.bold",
+   "category": "构图",
+   "scenes": [
+    "food"
+   ],
+   "title": "大胆裁切，让主菜更大",
+   "trigger": {
+    "when": "主菜在画面中偏小，四周桌面太多",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward",
+    "text": "走近一点，让盘子出框一部分，主菜占满画面"
+   },
+   "why": "局部特写更有食欲和冲击力",
+   "priority": 2,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_expert_food"
+   ]
+  },
+  {
+   "id": "food.subject.thirds",
+   "category": "构图",
+   "scenes": [
+    "food"
+   ],
+   "title": "主菜放三分点，配菜放对角",
+   "trigger": {
+    "when": "主菜和配菜随意散落，没有主次",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange|panLeft|panRight",
+    "text": "把主菜放在三分线交点附近，饮料或配菜放在对角"
+   },
+   "why": "三分点的主菜更醒目，对角的配菜让画面平衡",
+   "priority": 3,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_expert_food"
+   ]
+  },
+  {
+   "id": "food.subject.small",
+   "category": "构图",
+   "scenes": [
+    "food"
+   ],
+   "title": "主菜太小",
+   "trigger": {
+    "when": "主菜在画面里很小，桌面空太多",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "走近一点或用 2×"
+   },
+   "why": "主角太小就没有食欲",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_food"
+   ]
+  },
+  {
+   "id": "food.subject.hero",
+   "category": "构图",
+   "scenes": [
+    "food"
+   ],
+   "title": "多道菜时选一个主角",
+   "trigger": {
+    "when": "一桌菜平均分布，没有重点",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "把最好看的一道挪到离镜头最近的位置"
+   },
+   "why": "照片需要一个先被看到的主角",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_inside_food"
+   ]
+  },
+  {
+   "id": "food.light.window",
+   "category": "光线",
+   "scenes": [
+    "food"
+   ],
+   "title": "靠窗用侧光",
+   "trigger": {
+    "when": "食物在室内顶灯下，光线平、发黄",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "把盘子挪到靠窗处，让光从侧面或侧后方照过来"
+   },
+   "why": "侧光、侧逆光能拍出质感和光泽",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_sina_food",
+    "s_softbank_food"
+   ]
+  },
+  {
+   "id": "food.light.own_shadow",
+   "category": "光线",
+   "scenes": [
+    "food"
+   ],
+   "title": "手机和手的影子挡在食物上",
+   "trigger": {
+    "when": "俯拍时画面里有手机或手的影子",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "换个方向站，让光源不在你身后；或者离远一点用 2×"
+   },
+   "why": "影子是最明显的穿帮",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_tvbs_food"
+   ]
+  },
+  {
+   "id": "food.light.blown",
+   "category": "光线",
+   "scenes": [
+    "food"
+   ],
+   "title": "白盘子过曝",
+   "trigger": {
+    "when": "白色盘子、奶油一片死白",
+    "detect": "device",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下盘子测光"
+   },
+   "why": "过曝的白色没有质感",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_sina_food"
+   ]
+  },
+  {
+   "id": "food.light.dark",
+   "category": "光线",
+   "scenes": [
+    "food"
+   ],
+   "title": "画面太暗",
+   "trigger": {
+    "when": "食物发暗，颜色不鲜",
+    "detect": "device",
+    "deviceRule": "underexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下食物测光，或者挪到亮一点的地方"
+   },
+   "why": "暗的食物看起来不新鲜",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_sina_food"
+   ]
+  },
+  {
+   "id": "food.light.backlit_drink",
+   "category": "光线",
+   "scenes": [
+    "food"
+   ],
+   "title": "饮料、汤用逆光",
+   "trigger": {
+    "when": "拍透明饮料、汤、热气，光从前面照",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换到光源对面拍，让光从后面透过饮料"
+   },
+   "why": "逆光让液体通透、热气显形",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_food"
+   ]
+  },
+  {
+   "id": "food.background.busy",
+   "category": "背景",
+   "scenes": [
+    "food"
+   ],
+   "title": "背景是别的桌子和人",
+   "trigger": {
+    "when": "斜拍时背景里有其他客人、杂乱的厨房",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "raiseCamera|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "改成俯拍避开背景，或者用 2× 让背景更少"
+   },
+   "why": "杂乱的背景会抢走食物的注意力",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food"
+   ]
+  },
+  {
+   "id": "food.background.surface",
+   "category": "背景",
+   "scenes": [
+    "food"
+   ],
+   "title": "桌面和食物要有反差",
+   "trigger": {
+    "when": "食物颜色和桌面、桌布几乎一样",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "换一块颜色反差大的桌面、垫子或餐布"
+   },
+   "why": "反差让食物轮廓更清楚",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_expert_food"
+   ]
+  },
+  {
+   "id": "food.props.utensils",
+   "category": "道具",
+   "scenes": [
+    "food"
+   ],
+   "title": "加一点生活感：餐具、手",
+   "trigger": {
+    "when": "只有一盘菜，画面很单调",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "旁边斜放一副刀叉或筷子，或者让一只手入镜"
+   },
+   "why": "道具和手能讲出“正在吃”的故事",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food",
+    "s_makeuseof_food"
+   ]
+  },
+  {
+   "id": "food.props.too_many",
+   "category": "道具",
+   "scenes": [
+    "food"
+   ],
+   "title": "道具太多抢戏",
+   "trigger": {
+    "when": "花、杯子、餐具、装饰品比食物还显眼",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "拿掉一半道具，只留和食物相关的"
+   },
+   "why": "道具是配角，太多就乱",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food"
+   ]
+  },
+  {
+   "id": "food.plate.mess",
+   "category": "摆盘",
+   "scenes": [
+    "food"
+   ],
+   "title": "盘边擦干净",
+   "trigger": {
+    "when": "盘子边缘有酱汁、油渍、碎屑",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "用纸巾擦一下盘边再拍"
+   },
+   "why": "盘边的污渍在照片里会被放大",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food"
+   ]
+  },
+  {
+   "id": "food.lines.diagonal",
+   "category": "摆盘",
+   "scenes": [
+    "food"
+   ],
+   "title": "长条的东西斜着放",
+   "trigger": {
+    "when": "筷子、面包棒、餐具和画面边平行，显得呆板",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "把它们斜着放，形成对角线"
+   },
+   "why": "斜线比横平竖直更有动感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food"
+   ]
+  },
+  {
+   "id": "food.odd_numbers",
+   "category": "摆盘",
+   "scenes": [
+    "food"
+   ],
+   "title": "小东西摆奇数个",
+   "trigger": {
+    "when": "两个或四个小点心整齐排列",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "摆成三个或五个，错落一点"
+   },
+   "why": "奇数更自然，不会显得对称死板",
+   "priority": 1,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_expert_food"
+   ]
+  },
+  {
+   "id": "food.ultrawide",
+   "category": "镜头",
+   "scenes": [
+    "food"
+   ],
+   "title": "别用 0.5× 拍食物",
+   "trigger": {
+    "when": "用 0.5× 拍盘子，边缘变形",
+    "detect": "device",
+    "deviceRule": "ultrawideFood"
+   },
+   "action": {
+    "type": "zoom",
+    "params": {
+     "zoom": 1
+    },
+    "text": "换回 1× 或 2×"
+   },
+   "why": "超广角会把盘子拉歪、把食物拍小",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_expert_food"
+   ]
+  },
+  {
+   "id": "food.close.too_near",
+   "category": "镜头",
+   "scenes": [
+    "food"
+   ],
+   "title": "贴太近对不上焦",
+   "trigger": {
+    "when": "手机离食物很近，画面模糊或边缘变形",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "离远一点再用 2×"
+   },
+   "why": "手机有最近对焦距离，2× 能在稍远处拍出特写",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_expert_food"
+   ]
+  },
+  {
+   "id": "food.orientation",
+   "category": "方向",
+   "scenes": [
+    "food"
+   ],
+   "title": "高的食物竖拍，一桌菜横拍",
+   "trigger": {
+    "when": "画面方向和食物形状不匹配，两头被切或留白太多",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "高的饮品、甜点竖着拍；一整桌菜横着拍"
+   },
+   "why": "画面方向跟着主体形状走",
+   "priority": 1,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "food.still.background",
+   "category": "静物",
+   "scenes": [
+    "food"
+   ],
+   "title": "静物用干净的单色背景",
+   "trigger": {
+    "when": "静物后面是杂乱的房间",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange|moveSideways",
+    "text": "把东西放到纯色墙、桌布或纸前面拍"
+   },
+   "why": "单色背景让物体本身成为焦点",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_lixil_arch"
+   ]
+  },
+  {
+   "id": "food.still.side_light",
+   "category": "静物",
+   "scenes": [
+    "food"
+   ],
+   "title": "静物用侧光拍出立体感",
+   "trigger": {
+    "when": "静物被正面平光照，看起来扁平",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "arrange",
+    "text": "把东西挪到窗边，让光从侧面照过来"
+   },
+   "why": "侧光的影子能表现形状和质感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_sina_food"
+   ]
+  },
+  {
+   "id": "food.still.reflection",
+   "category": "静物",
+   "scenes": [
+    "food"
+   ],
+   "title": "避开反光物上的倒影",
+   "trigger": {
+    "when": "玻璃、金属、包装上有刺眼的反光，或映出你自己",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换个角度，让反光点移开"
+   },
+   "why": "反光会遮住细节，倒影是穿帮",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "food.still.level",
+   "category": "静物",
+   "scenes": [
+    "food"
+   ],
+   "title": "瓶罐和产品要端正",
+   "trigger": {
+    "when": "拍瓶子、盒子时画面倾斜",
+    "detect": "device",
+    "deviceRule": "horizon"
+   },
+   "action": {
+    "type": "level",
+    "text": "把手机转正，让瓶身竖直"
+   },
+   "why": "产品歪了显得不专业",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_allabout_bldg"
+   ]
+  },
+  {
+   "id": "food.exception.top_center",
+   "category": "例外",
+   "scenes": [
+    "food"
+   ],
+   "title": "例外：俯拍单盘可以居中",
+   "trigger": {
+    "when": "正上方俯拍一个圆盘",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "单盘俯拍放正中没问题，注意四周留白均匀"
+   },
+   "why": "圆形主体居中是俯拍的常规做法",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_ifanr_food"
+   ],
+   "suppresses": [
+    "food.subject.thirds"
+   ]
+  },
+  {
+   "id": "food.exception.dark_mood",
+   "category": "例外",
+   "scenes": [
+    "food"
+   ],
+   "title": "例外：刻意的暗调",
+   "trigger": {
+    "when": "深色背景、局部打光的低调氛围",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持暗调，只保证食物本身亮"
+   },
+   "why": "暗调是风格",
+   "priority": 1,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_food"
+   ],
+   "suppresses": [
+    "food.light.dark"
+   ]
+  }
+ ]
+}

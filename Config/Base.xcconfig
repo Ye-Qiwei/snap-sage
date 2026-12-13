@@ -1,0 +1,8 @@
+// Build settings shared by everyone.
+// Your own signing team and bundle id go in Config/Local.xcconfig (copy Local.xcconfig.example).
+// That file is listed in .gitignore, so personal identifiers never reach the repository.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.example.ComposeCoach
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

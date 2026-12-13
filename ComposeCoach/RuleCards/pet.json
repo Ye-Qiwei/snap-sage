@@ -1,0 +1,742 @@
+{
+ "schemaVersion": 1,
+ "scene": "pet",
+ "language": "zh-Hans",
+ "sources": {
+  "s_canon_pet": "https://personal.canon.jp/articles/beginner/camera-beginner/tips-pets",
+  "s_douban_10": "https://douban.com/note/639285148/",
+  "s_elecom_pet": "https://www.elecom.co.jp/digi-tech/contents/pet/001.html",
+  "s_meetsmore_pet": "https://meetsmore.com/services/family-portrait-photographers/media/25722",
+  "s_pcc_skill": "https://github.com/erichowens/some_claude_skills (photo-composition-critic, MIT)",
+  "s_petscare": "https://www.petscare.com/jp/news/post/pet-photography-tips-stunning-photos",
+  "s_santatsu_pet": "https://san-tatsu.jp/articles/43146/"
+ },
+ "cards": [
+  {
+   "id": "pet.eye_level",
+   "category": "机位",
+   "scenes": [
+    "pet"
+   ],
+   "title": "蹲下来，和宠物平视",
+   "trigger": {
+    "when": "站着从上往下拍宠物",
+    "detect": "device+llm",
+    "deviceRule": "petLookDown"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "蹲下或趴下，把手机放到宠物眼睛的高度"
+   },
+   "why": "宠物的世界离地面几十厘米；平视才拍得出它的表情",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_elecom_pet",
+    "s_canon_pet"
+   ]
+  },
+  {
+   "id": "pet.focus.eyes",
+   "category": "对焦",
+   "scenes": [
+    "pet"
+   ],
+   "title": "点眼睛对焦",
+   "trigger": {
+    "when": "宠物的脸或眼睛不清楚",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下宠物的眼睛对焦"
+   },
+   "why": "眼睛清楚，照片才有神",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_meetsmore_pet"
+   ]
+  },
+  {
+   "id": "pet.edge.cut",
+   "category": "裁切",
+   "scenes": [
+    "pet"
+   ],
+   "title": "耳朵、尾巴、脚别被切",
+   "trigger": {
+    "when": "宠物的身体碰到画面边缘，被切掉一部分",
+    "detect": "device",
+    "deviceRule": "petEdge"
+   },
+   "action": {
+    "type": "stepBack|panLeft|panRight",
+    "text": "后退一点或把镜头往被切的方向移"
+   },
+   "why": "被切的耳朵和脚像取景失误",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.space.lead",
+   "category": "构图",
+   "scenes": [
+    "pet"
+   ],
+   "title": "宠物看的方向留空",
+   "trigger": {
+    "when": "宠物看向或跑向画面边缘，前方没有空间",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头往它看的方向移一点"
+   },
+   "why": "视线前方留白，画面才顺",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.small",
+   "category": "构图",
+   "scenes": [
+    "pet"
+   ],
+   "title": "宠物太小",
+   "trigger": {
+    "when": "宠物在画面里很小，周围都是地板和家具",
+    "detect": "device",
+    "deviceRule": "petSmall"
+   },
+   "action": {
+    "type": "stepForward|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "走近一点或用 2×"
+   },
+   "why": "主角太小，看不清表情",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.closeup",
+   "category": "构图",
+   "scenes": [
+    "pet"
+   ],
+   "title": "脸部特写更萌",
+   "trigger": {
+    "when": "看镜头的可爱表情，但拍了全身",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward",
+    "text": "靠近一点，让脸占满画面"
+   },
+   "why": "特写能放大表情和眼神",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.background.clutter",
+   "category": "背景",
+   "scenes": [
+    "pet"
+   ],
+   "title": "背景太乱",
+   "trigger": {
+    "when": "背后有杂物、玩具、电线、垃圾桶",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|lowerCamera",
+    "text": "换个角度，或者放低机位用地板或墙做背景"
+   },
+   "why": "生活杂物会让照片显得乱",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.background.contrast",
+   "category": "背景",
+   "scenes": [
+    "pet"
+   ],
+   "title": "毛色和背景要有反差",
+   "trigger": {
+    "when": "黑猫黑狗在深色背景前，或白色宠物在白墙前，轮廓看不清",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换一个颜色和毛色反差大的背景"
+   },
+   "why": "反差让毛发的轮廓清楚",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_canon_pet"
+   ]
+  },
+  {
+   "id": "pet.light.window",
+   "category": "光线",
+   "scenes": [
+    "pet"
+   ],
+   "title": "靠窗的自然光",
+   "trigger": {
+    "when": "室内光线暗、发黄，眼睛没有光",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "用零食把它引到窗边再拍"
+   },
+   "why": "窗光柔和，还会在眼睛里留下眼神光",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_petscare",
+    "s_canon_pet"
+   ]
+  },
+  {
+   "id": "pet.light.dark_fur",
+   "category": "光线",
+   "scenes": [
+    "pet"
+   ],
+   "title": "黑色毛发太暗",
+   "trigger": {
+    "when": "黑色宠物黑成一团，看不出毛和眼睛",
+    "detect": "device+llm",
+    "deviceRule": "underexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下宠物测光，让它亮一点"
+   },
+   "why": "黑毛最容易欠曝丢失细节",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_canon_pet"
+   ]
+  },
+  {
+   "id": "pet.light.white_fur",
+   "category": "光线",
+   "scenes": [
+    "pet"
+   ],
+   "title": "白色毛发过曝",
+   "trigger": {
+    "when": "白色宠物一片死白，看不出毛",
+    "detect": "device+llm",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下宠物身上最亮的地方测光"
+   },
+   "why": "白毛过曝后就没有质感",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_canon_pet"
+   ]
+  },
+  {
+   "id": "pet.wide.nose",
+   "category": "镜头",
+   "scenes": [
+    "pet"
+   ],
+   "title": "别用 0.5× 贴近拍",
+   "trigger": {
+    "when": "用 0.5× 或贴得很近，鼻子显得特别大",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "离远一点用 1× 或 2×"
+   },
+   "why": "近距离广角会夸张变形",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_canon_pet"
+   ]
+  },
+  {
+   "id": "pet.attention",
+   "category": "互动",
+   "scenes": [
+    "pet"
+   ],
+   "title": "吸引它看镜头",
+   "trigger": {
+    "when": "宠物不看镜头，或者只看着你本人",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "在手机上方拿零食或玩具，或者轻轻发出声音"
+   },
+   "why": "它会顺着零食看向镜头附近，耳朵也会竖起来",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_meetsmore_pet",
+    "s_petscare"
+   ]
+  },
+  {
+   "id": "pet.interaction.owner",
+   "category": "互动",
+   "scenes": [
+    "pet"
+   ],
+   "title": "让主人的手入镜",
+   "trigger": {
+    "when": "单独的宠物照片缺少故事",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "让主人的手或腿出现在画面边缘"
+   },
+   "why": "和人的互动能讲出关系",
+   "priority": 1,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_petscare"
+   ]
+  },
+  {
+   "id": "pet.orientation",
+   "category": "方向",
+   "scenes": [
+    "pet"
+   ],
+   "title": "躺着横拍，坐着竖拍",
+   "trigger": {
+    "when": "画面方向和宠物姿势不匹配",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "趴着、躺着的横拍；坐着、站着的竖拍"
+   },
+   "why": "画面方向跟着身体走向，空间利用更好",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.outdoor.low",
+   "category": "机位",
+   "scenes": [
+    "pet"
+   ],
+   "title": "户外更低的机位",
+   "trigger": {
+    "when": "在草地、公园拍，手机在人眼高度",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "把手机放到几乎贴地的高度"
+   },
+   "why": "低机位让宠物显得更有气势，背景也更干净",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_elecom_pet"
+   ]
+  },
+  {
+   "id": "pet.grass.foreground",
+   "category": "层次",
+   "scenes": [
+    "pet"
+   ],
+   "title": "用草地做虚化前景",
+   "trigger": {
+    "when": "草地上拍，画面平",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "手机贴近地面，让前面的草挡住画面下沿一点"
+   },
+   "why": "前景虚化让画面柔和有层次",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.horizon",
+   "category": "构图",
+   "scenes": [
+    "pet"
+   ],
+   "title": "户外地平线要平",
+   "trigger": {
+    "when": "户外拍摄时背景的地平线是斜的",
+    "detect": "device",
+    "deviceRule": "horizon"
+   },
+   "action": {
+    "type": "level",
+    "text": "把手机转正"
+   },
+   "why": "歪的背景会让整张照片不稳",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "pet.leash",
+   "category": "细节",
+   "scenes": [
+    "pet"
+   ],
+   "title": "牵引绳别太抢眼",
+   "trigger": {
+    "when": "牵引绳、项圈牌在画面里很显眼",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换个角度让牵引绳藏在身体后面"
+   },
+   "why": "绳子会把视线引走",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_petscare"
+   ]
+  },
+  {
+   "id": "pet.glass.reflection",
+   "category": "细节",
+   "scenes": [
+    "pet"
+   ],
+   "title": "隔着玻璃拍要贴近",
+   "trigger": {
+    "when": "隔着鱼缸、笼子或玻璃拍，有反光或网格",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward",
+    "text": "把手机贴近玻璃或网格，避开反光"
+   },
+   "why": "贴近后反光和网格会消失",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_petscare"
+   ]
+  },
+  {
+   "id": "pet.two_pets",
+   "category": "构图",
+   "scenes": [
+    "pet"
+   ],
+   "title": "两只宠物都要拍全",
+   "trigger": {
+    "when": "画面里有两只，一只被切到或挡住",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack",
+    "text": "后退一点，让两只都完整入画"
+   },
+   "why": "缺一只的合照不完整",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.background.distance",
+   "category": "背景",
+   "scenes": [
+    "pet"
+   ],
+   "title": "让宠物离背景远一点",
+   "trigger": {
+    "when": "宠物贴着墙或沙发，背景很清楚很乱",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "用零食引它离墙远一点；或用人像模式"
+   },
+   "why": "主体离背景越远，背景越虚",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ]
+  },
+  {
+   "id": "pet.own_shadow",
+   "category": "光线",
+   "scenes": [
+    "pet"
+   ],
+   "title": "你的影子落在宠物身上",
+   "trigger": {
+    "when": "宠物身上有拍摄者的影子",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换个方向站，让光源不在你身后"
+   },
+   "why": "影子会让宠物的脸发暗",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "pet.exception.sleeping",
+   "category": "例外",
+   "scenes": [
+    "pet"
+   ],
+   "title": "例外：睡觉时可以俯拍",
+   "trigger": {
+    "when": "宠物蜷着睡觉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "从正上方俯拍它蜷缩的形状也很好看"
+   },
+   "why": "睡姿的形状从上面看最完整",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ],
+   "suppresses": [
+    "pet.eye_level"
+   ]
+  },
+  {
+   "id": "pet.exception.look_up",
+   "category": "例外",
+   "scenes": [
+    "pet"
+   ],
+   "title": "例外：站着让它仰头看你",
+   "trigger": {
+    "when": "宠物正仰头看着镜头",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持俯拍，仰起的脸显得圆、眼睛大"
+   },
+   "why": "仰头看镜头的俯拍是经典萌照",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_canon_pet"
+   ],
+   "suppresses": [
+    "pet.eye_level"
+   ]
+  },
+  {
+   "id": "pet.exception.center_cute",
+   "category": "例外",
+   "scenes": [
+    "pet"
+   ],
+   "title": "例外：看镜头的萌照放正中",
+   "trigger": {
+    "when": "宠物正对镜头、看着镜头",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "放在正中就好"
+   },
+   "why": "正面萌照居中，冲击力最强",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_santatsu_pet"
+   ],
+   "suppresses": [
+    "pet.space.lead"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1022 @@
+{
+ "schemaVersion": 1,
+ "scene": "landscape",
+ "language": "zh-Hans",
+ "sources": {
+  "s_adobe_geometry": "https://www.adobe.com/jp/learn/lightroom-cc/web/jp-fixed-perspective-photo",
+  "s_douban_10": "https://douban.com/note/639285148/",
+  "s_pcc_skill": "https://github.com/erichowens/some_claude_skills (photo-composition-critic, MIT)",
+  "s_softbank_comp": "https://www.softbank.jp/sbnews/entry/20231129_03",
+  "s_softbank_pro": "https://www.softbank.jp/sbnews/entry/20231221_01",
+  "s_thepaper_fg": "https://www.thepaper.cn/newsDetail_forward_32087186",
+  "s_toutiao_scenic": "https://www.toutiao.com/zixun/7542738068449757223",
+  "s_zhihu_28": "https://www.zhihu.com/tardis/jm/art/2002432029883642276",
+  "s_zhihu_basics": "https://www.zhihu.com/tardis/jm/art/2027910607421087779",
+  "s_zhihu_landscape": "https://www.zhihu.com/tardis/jm/ans/2053586469546209474",
+  "s_zol_lead": "https://dcdv.zol.com.cn/95/955546.html"
+ },
+ "cards": [
+  {
+   "id": "landscape.horizon.level",
+   "category": "地平线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "地平线要平",
+   "trigger": {
+    "when": "手机倾斜，地平线或海平线是斜的",
+    "detect": "device",
+    "deviceRule": "horizon"
+   },
+   "action": {
+    "type": "level",
+    "text": "把手机转正，让地平线和画面上下边平行"
+   },
+   "why": "倾斜的地平线是风景照里最显眼的硬伤",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.horizon.center",
+   "category": "地平线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "地平线别放正中",
+   "trigger": {
+    "when": "地平线把画面上下平分，不是对称或倒影场景",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "aimUp|aimDown",
+    "text": "天空好看就把地平线压到下三分之一；地面好看就抬到上三分之一"
+   },
+   "why": "给更有看头的部分更多空间，画面才有重点",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.horizon.tangent",
+   "category": "地平线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "主体别和地平线相切",
+   "trigger": {
+    "when": "树顶、屋顶、人头刚好碰到山脊线或地平线",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "raiseCamera|lowerCamera|moveSideways",
+    "text": "抬高或放低手机，或横移一步，让主体轮廓和地平线分开"
+   },
+   "why": "相切的线会让两个东西粘在一起，分散注意力",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.subject.none",
+   "category": "主体",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "找一个视觉中心",
+   "trigger": {
+    "when": "一大片风景没有任何突出的东西，看不出拍的是什么",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "zoom|moveSideways",
+    "text": "找一个主角：一棵树、一座房子、一块石头，把它放在三分点上"
+   },
+   "why": "风景照也需要一个让视线停下来的地方",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10",
+    "s_zhihu_landscape"
+   ]
+  },
+  {
+   "id": "landscape.subject.center",
+   "category": "主体",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "主体别放正中（对称场景除外）",
+   "trigger": {
+    "when": "唯一的主体正好在画面中心，四周平均",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头往旁边移一点，把主体放到三分线上"
+   },
+   "why": "偏一侧的主体让画面有方向和动感",
+   "priority": 3,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.subject.too_small",
+   "category": "主体",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "主体太小",
+   "trigger": {
+    "when": "主体（树、房子、山峰）在画面里很小，被大片空白包围",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "走近一点，或者用 2×"
+   },
+   "why": "主体太小看不清细节，像没拍到",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_basics"
+   ]
+  },
+  {
+   "id": "landscape.fg.empty",
+   "category": "层次",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "广角下前景空荡荡",
+   "trigger": {
+    "when": "用 0.5× 或 1× 拍大场景，画面下半部分空无一物",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "蹲低一点，把近处的石头、花草放进画面下方"
+   },
+   "why": "前景给视线一个入口，增强纵深",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_basics",
+    "s_thepaper_fg"
+   ]
+  },
+  {
+   "id": "landscape.fg.too_big",
+   "category": "层次",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "前景太大抢戏",
+   "trigger": {
+    "when": "近处的树枝、栏杆、草挡住了一大块画面",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "raiseCamera|moveSideways",
+    "text": "抬高手机或横移一步，让前景只占一角"
+   },
+   "why": "前景是配角，挡太多就喧宾夺主",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_thepaper_fg"
+   ]
+  },
+  {
+   "id": "landscape.layers",
+   "category": "层次",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "前景、中景、远景三层",
+   "trigger": {
+    "when": "画面只有远景，平平的一层",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|stepBack",
+    "text": "找一个位置，让近处有东西、中间有主体、远处有山或天空"
+   },
+   "why": "三层叠加，照片才有空间感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_landscape"
+   ]
+  },
+  {
+   "id": "landscape.lines.lead",
+   "category": "线条",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "用路、河、海岸线引导视线",
+   "trigger": {
+    "when": "场景里有路、河、栈道，但在画面里是横的或被切断",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "挪到能让线条从画面下角斜着伸进去的位置"
+   },
+   "why": "对角伸进画面的线条最能把视线带到主体",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zol_lead",
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.lines.exit",
+   "category": "线条",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "线条别把视线带出画面",
+   "trigger": {
+    "when": "引导线伸向画面边缘，而不是主体",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头移一点，让线条指向主体或消失在画面里"
+   },
+   "why": "视线跟着线条走出画面，主体就被忽略了",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zol_lead"
+   ]
+  },
+  {
+   "id": "landscape.lines.s_curve",
+   "category": "线条",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "弯曲的河或路拍成 S 形",
+   "trigger": {
+    "when": "有弯曲的河流、山路，但只拍到一小段",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "raiseCamera|stepBack",
+    "text": "找高一点的位置或退后，把完整的弯曲拍进来"
+   },
+   "why": "S 形曲线让画面有节奏和延伸感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_comp"
+   ]
+  },
+  {
+   "id": "landscape.sky.boring",
+   "category": "天空",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "天空没内容就少拍天空",
+   "trigger": {
+    "when": "阴天灰白、没有云的天空占了画面一大半",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "aimDown",
+    "text": "镜头往下压，地平线抬到画面上部，或者只留一条天空"
+   },
+   "why": "空白的天空没有信息，还会把画面拍灰",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.sky.blown",
+   "category": "天空",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "天空过曝",
+   "trigger": {
+    "when": "天空一片死白，云的细节没了",
+    "detect": "device",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下天空测光，让天空的颜色回来"
+   },
+   "why": "风景照的天空是重要信息，过曝就没了",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.ground.dark",
+   "category": "光线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "地面太暗",
+   "trigger": {
+    "when": "地面或前景黑成一片",
+    "detect": "device",
+    "deviceRule": "underexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下地面测光；如果天空会过曝，就少拍一点天空"
+   },
+   "why": "暗部没有细节，画面显得沉闷",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.clutter.edge",
+   "category": "简化",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "清掉边缘的杂物",
+   "trigger": {
+    "when": "画面边缘有电线、半辆车、垃圾桶、路牌",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight|stepForward|zoom",
+    "text": "镜头移一点、走近一点或用 2× 把它们挤出去"
+   },
+   "why": "边缘的杂物会把视线拉出画面",
+   "priority": 4,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.clutter.wires",
+   "category": "简化",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "避开横穿天空的电线",
+   "trigger": {
+    "when": "电线横穿天空或主体",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|aimDown",
+    "text": "横移几步找没有电线的角度，或者少拍一点天空"
+   },
+   "why": "电线是风景照最常见的干扰",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.simplify.tele",
+   "category": "简化",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "场景太乱，用 2× 截取局部",
+   "trigger": {
+    "when": "广角里什么都有，杂乱没有重点",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "换 2×，只截取最好看的一部分"
+   },
+   "why": "长焦从杂乱里截取，更容易拍出干净的画面",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_landscape",
+    "s_softbank_pro"
+   ]
+  },
+  {
+   "id": "landscape.wide.mountain_small",
+   "category": "镜头",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "0.5× 把远山拍小了",
+   "trigger": {
+    "when": "用 0.5× 拍远处的山，山变得又矮又小",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "zoom",
+    "params": {
+     "zoom": 1
+    },
+    "text": "远山用 1× 或 2×；0.5× 留给近处有前景的场景"
+   },
+   "why": "超广角会把远处的东西推得更远",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_landscape"
+   ]
+  },
+  {
+   "id": "landscape.wide.tilt_trees",
+   "category": "镜头",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "广角仰拍让树和楼往里倒",
+   "trigger": {
+    "when": "用广角往上拍，树干、楼的竖线向中间倾斜",
+    "detect": "device+llm",
+    "deviceRule": "verticalsConverge"
+   },
+   "action": {
+    "type": "level",
+    "text": "把手机端平，后退一点把顶端拍进来"
+   },
+   "why": "竖线倾斜看起来像要倒下",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_adobe_geometry"
+   ]
+  },
+  {
+   "id": "landscape.scale.reference",
+   "category": "尺度",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "大场景加一个尺度参照",
+   "trigger": {
+    "when": "辽阔的场景看不出有多大",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "如果附近有人、车、房子，把它放进画面当参照"
+   },
+   "why": "有了熟悉的参照物，才能感受到风景的尺度",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.orientation.tall",
+   "category": "方向",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "瀑布、高塔、竖长的景用竖构图",
+   "trigger": {
+    "when": "横拍瀑布、高树、塔，上下被切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "把手机竖过来"
+   },
+   "why": "竖构图强调高度",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "landscape.orientation.wide",
+   "category": "方向",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "宽阔的山脉、海岸用横构图",
+   "trigger": {
+    "when": "竖拍宽阔的山脉、海岸线，两边被切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "把手机横过来"
+   },
+   "why": "横构图强调宽度和延伸",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "landscape.light.flat",
+   "category": "光线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "顺光太平，换个方向拍",
+   "trigger": {
+    "when": "太阳在身后，景物平平没有影子",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "换到侧面拍，让光从侧面照过来，山和树的起伏会出来"
+   },
+   "why": "侧光带来影子和立体感",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_scenic"
+   ]
+  },
+  {
+   "id": "landscape.light.sun_flare",
+   "category": "光线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "太阳在画面里引起眩光发灰",
+   "trigger": {
+    "when": "太阳直接进画面，画面发灰或有光斑",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "让太阳躲到树或建筑边缘后面，或者稍微移出画面"
+   },
+   "why": "直射的太阳会降低对比、产生眩光",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.light.own_shadow",
+   "category": "光线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "自己的影子进画面了",
+   "trigger": {
+    "when": "画面下方有你自己的影子",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|raiseCamera",
+    "text": "换个角度，或者抬高手机让影子出画"
+   },
+   "why": "拍摄者的影子是明显的穿帮",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "landscape.water.reflection",
+   "category": "构图",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "倒影：低机位，地平线可以居中",
+   "trigger": {
+    "when": "前面有平静水面，能映出山和天空",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "把手机放低贴近水面，让倒影更完整"
+   },
+   "why": "倒影场景上下对称，居中反而好看",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_comp"
+   ]
+  },
+  {
+   "id": "landscape.frame.natural",
+   "category": "构图",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "用树枝、洞口、窗户做框",
+   "trigger": {
+    "when": "附近有可以框住风景的东西",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|moveSideways",
+    "text": "后退或横移，让它框住主景"
+   },
+   "why": "画框把视线收拢到主景上",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10",
+    "s_softbank_comp"
+   ]
+  },
+  {
+   "id": "landscape.balance",
+   "category": "构图",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "画面一边太重",
+   "trigger": {
+    "when": "所有东西挤在一侧，另一侧空荡荡且没有意义",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头往空的一侧移一点，或找个小元素平衡"
+   },
+   "why": "失衡的画面让人不舒服",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_28"
+   ]
+  },
+  {
+   "id": "landscape.edge.tangent",
+   "category": "构图",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "主体别贴着画框",
+   "trigger": {
+    "when": "山尖、塔顶、树顶刚好碰到画面上边",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "aimUp|stepBack|zoom",
+    "text": "镜头往上一点或后退，在主体上方留一点空"
+   },
+   "why": "贴边的主体像被框夹住",
+   "priority": 3,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "landscape.night.brace",
+   "category": "手机",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "夜景把手机靠稳",
+   "trigger": {
+    "when": "光线很暗，手机拿不稳",
+    "detect": "device+llm",
+    "deviceRule": "underexposed"
+   },
+   "action": {
+    "type": "none",
+    "text": "把手机靠在栏杆、墙或包上，打开夜间模式"
+   },
+   "why": "暗光下快门慢，一晃就糊",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_landscape"
+   ]
+  },
+  {
+   "id": "landscape.lens.dirty",
+   "category": "手机",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "镜头脏了",
+   "trigger": {
+    "when": "画面发雾、灯光周围有大片光晕",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "用衣角或纸巾擦一下镜头"
+   },
+   "why": "手机镜头常被手指摸脏，整张照片都会发灰",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "landscape.snow.gray",
+   "category": "光线",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "雪景、白沙拍成灰色",
+   "trigger": {
+    "when": "大面积雪地或白沙看起来发灰",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下雪地，再把亮度往上拉一点"
+   },
+   "why": "相机会把大片白色当成中灰来曝光",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "landscape.exception.minimal",
+   "category": "例外",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "例外：刻意的极简",
+   "trigger": {
+    "when": "大片天空或海面，主体很小，是刻意留白",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持极简，不必放大主体"
+   },
+   "why": "极简构图靠大面积留白表达",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_landscape"
+   ],
+   "suppresses": [
+    "landscape.sky.boring",
+    "landscape.subject.too_small"
+   ]
+  },
+  {
+   "id": "landscape.exception.symmetry",
+   "category": "例外",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "例外：对称和倒影可以居中",
+   "trigger": {
+    "when": "倒影、对称的湖面或建筑",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "地平线和主体都可以放正中"
+   },
+   "why": "对称是另一种稳定的构图",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_pro"
+   ],
+   "suppresses": [
+    "landscape.horizon.center",
+    "landscape.subject.center"
+   ]
+  },
+  {
+   "id": "landscape.exception.silhouette",
+   "category": "例外",
+   "scenes": [
+    "landscape"
+   ],
+   "title": "例外：日落剪影",
+   "trigger": {
+    "when": "日落时前景是刻意的黑色剪影",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持剪影，曝光以天空为准"
+   },
+   "why": "提亮前景会把天空拍白",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ],
+   "suppresses": [
+    "landscape.ground.dark"
+   ]
+  }
+ ]
+}

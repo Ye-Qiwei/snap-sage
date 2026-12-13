@@ -1,0 +1,2481 @@
+{
+  "schemaVersion": 1,
+  "scene": "portrait",
+  "language": "zh-Hans",
+  "sources": {
+    "s_toutiao_9": "https://www.toutiao.com/zixun/7554551647586764841/",
+    "s_corel": "https://learn.corel.com/?p=107089",
+    "s_fstop_clean": "https://fstoppers.com/education/clean-your-portraits-these-simple-fixes-716522",
+    "s_fstop_frame": "https://fstoppers.com/portraits/essential-tips-frame-and-compose-better-portraits-686817",
+    "s_adorama_merge": "https://www.adorama.com/alc/?p=36542",
+    "s_fstop_line_head": "https://fstoppers.com/reviews/common-portrait-photography-composition-mistakes-608936",
+    "s_toutiao_7": "https://www.toutiao.com/zixun/7490584421818042420/",
+    "s_zhihu_headroom": "https://www.zhihu.com/tardis/jm/art/2011603488094828134",
+    "s_edraw_headroom": "https://mm.edrawsoft.cn/template/184466",
+    "s_163_crop": "https://www.163.com/dy/article/FFELUGV7053663P7.html",
+    "s_sony_jp": "https://www.sony.jp/camera-biz/knowledge/tips01/",
+    "s_itmedia_tele": "https://www.itmedia.co.jp/news/article/0603/23/1060323049/",
+    "s_itmedia_light": "https://www.itmedia.co.jp/news/article/0811/27/1081127031/",
+    "s_meetsmore": "https://meetsmore.com/services/portrait-photographers/media/23604",
+    "s_adobe_jp": "https://www.adobe.com/jp/creativecloud/photography/hub/guides/lens-for-portrait-photography.html",
+    "s_uniquephoto": "https://www.uniquephoto.com/photoinsider/best-practices-for-portrait-composition-and-posing-pro-tips-that-elevate-every-frame",
+    "s_dps_15": "https://digital-photography-school.com/15-common-portrait-mistakes",
+    "s_pcc_skill": "https://github.com/erichowens/some_claude_skills (photo-composition-critic, MIT)",
+    "s_tvbs_reverse": "https://health.tvbs.com.tw/review/343616",
+    "s_tvbs_legs": "https://health.tvbs.com.tw/review/328022",
+    "s_zhihu_street": "https://www.zhihu.com/tardis/jm/ans/2057054500343617103",
+    "s_toutiao_selfie8": "https://www.toutiao.com/zixun/7501322371677423656/",
+    "s_zhihu_night": "https://www.zhihu.com/tardis/jm/art/2014293239876825847",
+    "s_toutiao_night": "https://www.toutiao.com/zixun/7514941427860834323/",
+    "s_sina_night": "https://sina.cn/detail/nikankv1115188",
+    "s_photobox_kids": "https://www.photobox.co.uk/blog/take-great-photos-of-your-little-children-with-these-expert-tips/",
+    "s_fuji_kids": "https://shopusa.fujifilm-x.com/discover/eight-pro-tips-for-memorable-child-photos/",
+    "s_slr_kids": "https://www.slrlounge.com/?p=854436",
+    "s_mixbook": "https://mixbook.com/inspiration/tips-for-taking-family-photos",
+    "s_expert_family": "https://expertphotography.com/13-family-photoshoot-tips"
+  },
+  "cards": [
+    {
+      "id": "portrait.crop.joints",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "不要切在关节上",
+      "trigger": {
+        "when": "画面边缘正好切过膝盖、脚踝、手腕或手肘",
+        "detect": "device",
+        "deviceRule": "ankleEdge,kneeEdge"
+      },
+      "action": {
+        "type": "stepBack",
+        "text": "后退一步把这段肢体拍完整；或者走近，让边缘落在大腿中段、小臂中段"
+      },
+      "why": "切在关节处像被截断；落在两个关节之间看起来自然",
+      "priority": 5,
+      "simulable": true,
+      "examples": {
+        "good": "七分身，底边落在大腿中段",
+        "bad": "底边刚好切过膝盖",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_9",
+        "s_corel",
+        "s_fstop_clean",
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.crop.feet",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "全身照别切脚",
+      "trigger": {
+        "when": "拍全身，但脚掌或脚尖被底边切掉",
+        "detect": "device",
+        "deviceRule": "feetCut"
+      },
+      "action": {
+        "type": "stepBack",
+        "text": "后退一步，让脚完整入画，脚下留一点空间"
+      },
+      "why": "差一点就拍全的全身照最显眼的问题就是没有脚",
+      "priority": 5,
+      "simulable": false,
+      "examples": {
+        "good": "脚尖离底边留出约一个脚掌的距离",
+        "bad": "底边切在脚背上",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_9",
+        "s_fstop_frame"
+      ]
+    },
+    {
+      "id": "portrait.crop.head_top",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "头顶别被切掉（特写除外）",
+      "trigger": {
+        "when": "半身或全身照里，头顶超出画面上边",
+        "detect": "device",
+        "deviceRule": "headCut"
+      },
+      "action": {
+        "type": "aimUp",
+        "text": "镜头稍微往上抬；如果脚已经贴底边，就后退一步"
+      },
+      "why": "非特写时头顶缺一块会显得局促，像取景失误",
+      "priority": 5,
+      "simulable": false,
+      "examples": {
+        "good": "头顶上方留出一点空间",
+        "bad": "半身照头顶被切",
+        "images": []
+      },
+      "sources": [
+        "s_fstop_clean",
+        "s_zhihu_headroom"
+      ]
+    },
+    {
+      "id": "portrait.crop.closeup_chin",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "特写可以裁头顶，但别切下巴",
+      "trigger": {
+        "when": "脸部特写时下巴贴到或超出画面下边",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "aimDown",
+        "text": "镜头稍微往下压，宁可裁掉一点头顶也要保住下巴和一点肩膀"
+      },
+      "why": "特写的信息在眼睛和下半张脸；切掉下巴比切掉头顶更别扭",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "额头上方被裁掉，下巴和肩线都在画面里",
+        "bad": "下巴被底边切掉",
+        "images": []
+      },
+      "sources": [
+        "s_163_crop"
+      ]
+    },
+    {
+      "id": "portrait.crop.neck",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "别只拍到脖子就截断",
+      "trigger": {
+        "when": "画面底边正好切在脖子上，看不到肩膀",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "stepBack",
+        "text": "后退一点或镜头往下，带上肩膀，至少拍到锁骨"
+      },
+      "why": "只到脖子会像一颗悬空的头",
+      "priority": 4,
+      "simulable": true,
+      "examples": {
+        "good": "特写带到肩膀",
+        "bad": "底边切在喉结附近",
+        "images": []
+      },
+      "sources": [
+        "s_163_crop",
+        "s_corel"
+      ]
+    },
+    {
+      "id": "portrait.crop.hands_edge",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "手要么完整入画，要么明确出画",
+      "trigger": {
+        "when": "手或手指正好擦着画面边缘",
+        "detect": "device",
+        "deviceRule": "handEdgeLeft,handEdgeRight"
+      },
+      "action": {
+        "type": "panLeft|panRight",
+        "text": "镜头往手那一侧移一点把手拍全；或者往反方向移，让手干脆出画"
+      },
+      "why": "被边缘切掉半只手很显眼，完整或完全不出现都比擦边好",
+      "priority": 3,
+      "simulable": true,
+      "examples": {
+        "good": "手完整搭在栏杆上",
+        "bad": "边缘只露出几根手指",
+        "images": []
+      },
+      "sources": [
+        "s_fstop_clean"
+      ]
+    },
+    {
+      "id": "portrait.crop.edge_person",
+      "category": "裁切",
+      "scenes": [
+        "portrait",
+        "people_scenery"
+      ],
+      "title": "合影边上的人别被切到",
+      "trigger": {
+        "when": "合影时最左或最右的人脸、肩膀碰到画面边缘",
+        "detect": "device",
+        "deviceRule": "faceEdgeLeft,faceEdgeRight"
+      },
+      "action": {
+        "type": "panLeft|panRight",
+        "text": "镜头往被切的那一侧移；人太多就后退一步，或者让大家往中间靠"
+      },
+      "why": "合影里每个人都完整是基本要求",
+      "priority": 5,
+      "simulable": false,
+      "examples": {
+        "good": "两边的人肩膀外各留出一点空",
+        "bad": "最右边的人只拍到半张脸",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.crop.halfbody_line",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "半身照裁在腰部或大腿中段",
+      "trigger": {
+        "when": "半身照底边落在胯部、膝盖上方一点点等尴尬位置",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "zoom",
+        "params": {
+          "zoom": [
+            1,
+            2
+          ]
+        },
+        "text": "用 2× 或走近，把底边放到腰部或大腿中段"
+      },
+      "why": "腰和大腿中段是自然的分段位置",
+      "priority": 3,
+      "simulable": true,
+      "examples": {
+        "good": "底边在大腿中段",
+        "bad": "底边刚好在胯部",
+        "images": []
+      },
+      "sources": [
+        "s_fstop_clean",
+        "s_163_crop"
+      ]
+    },
+    {
+      "id": "portrait.space.headroom_too_much",
+      "category": "留白",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "半身照头顶空太多",
+      "trigger": {
+        "when": "半身或特写里，眼睛位于画面下半部分，头顶上方空出一大片",
+        "detect": "device",
+        "deviceRule": "headroom"
+      },
+      "action": {
+        "type": "aimDown",
+        "text": "镜头往下压一点，让眼睛靠近画面上三分之一线"
+      },
+      "why": "上方空太多会让人物显得往下沉，注意力被空白分散",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "眼睛在上三分之一线附近",
+        "bad": "脸在画面正中，头顶空一半",
+        "images": []
+      },
+      "sources": [
+        "s_zhihu_headroom",
+        "s_edraw_headroom",
+        "s_sony_jp"
+      ]
+    },
+    {
+      "id": "portrait.space.eye_line_third",
+      "category": "留白",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "眼睛放在上三分之一线附近",
+      "trigger": {
+        "when": "特写和半身照中，眼睛高度明显偏离上三分之一线",
+        "detect": "device"
+      },
+      "action": {
+        "type": "aimUp|aimDown",
+        "text": "镜头上下微调，把眼睛对到上方那条三分线"
+      },
+      "why": "观众先看眼睛；放在三分线上最稳，也最常见",
+      "priority": 3,
+      "simulable": true,
+      "examples": {
+        "good": "双眼落在上三分线上",
+        "bad": "双眼在画面中线以下",
+        "images": []
+      },
+      "sources": [
+        "s_sony_jp"
+      ]
+    },
+    {
+      "id": "portrait.space.look_room",
+      "category": "留白",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "视线方向多留空间",
+      "trigger": {
+        "when": "人物脸朝一侧，但看的那一侧空间比背后少",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "panLeft|panRight",
+        "text": "镜头往人物看的方向移一点，让面前的空间多于身后"
+      },
+      "why": "面前留空让视线有地方去；背后空太多会像要走出画面",
+      "priority": 4,
+      "simulable": true,
+      "examples": {
+        "good": "人物朝右看，站在画面左三分之一",
+        "bad": "人物朝右看，却贴着右边框",
+        "images": []
+      },
+      "sources": [
+        "s_corel",
+        "s_sony_jp",
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.space.center_static",
+      "category": "留白",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "背景平淡时别把人放正中",
+      "trigger": {
+        "when": "单人站在画面正中，背景没有对称结构",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "panLeft|panRight",
+        "text": "镜头左右移，把人放到左或右三分之一线上，另一侧留给环境"
+      },
+      "why": "正中构图在背景对称时很稳，其余情况容易呆板",
+      "priority": 2,
+      "simulable": true,
+      "examples": {
+        "good": "人在左三分线，右侧是街景",
+        "bad": "人在正中，两边都是杂乱的墙",
+        "images": []
+      },
+      "sources": [
+        "s_sony_jp",
+        "s_edraw_headroom"
+      ]
+    },
+    {
+      "id": "portrait.space.feet_room",
+      "category": "留白",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "全身照脚下留一点空间",
+      "trigger": {
+        "when": "全身照的脚贴着底边",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "stepBack",
+        "text": "后退半步或镜头稍往下，让脚下留出一点地面"
+      },
+      "why": "脚贴底边会让人像站在画框上",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "脚下留出约一个脚掌的空间",
+        "bad": "脚尖刚好碰到底边",
+        "images": []
+      },
+      "sources": [
+        "s_fstop_frame"
+      ]
+    },
+    {
+      "id": "portrait.space.orientation",
+      "category": "留白",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "单人照优先竖拍，要交代环境再横拍",
+      "trigger": {
+        "when": "单人半身或全身照用了横构图，两侧没有值得交代的环境",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "switchOrientation",
+        "text": "把手机转成竖拍；如果想拍环境，就横拍并把人放到一侧"
+      },
+      "why": "人是竖长的，竖构图能让人物占满画面",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "竖拍的全身照",
+        "bad": "横拍时人只占中间一条",
+        "images": []
+      },
+      "sources": [
+        "s_sony_jp"
+      ]
+    },
+    {
+      "id": "portrait.angle.low_full_body",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "全身照机位放低一点，显腿长",
+      "trigger": {
+        "when": "拍站立全身照，手机举在拍摄者眼睛高度往下拍",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera",
+        "text": "蹲低到对方腰部左右的高度，镜头略微上仰，让脚落在画面底部附近"
+      },
+      "why": "从低处略仰拍，腿在画面里被拉长；高处俯拍会显矮",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "腰部高度略仰拍，脚在画面底边附近",
+        "bad": "站着往下拍，人显得头大腿短",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_9"
+      ]
+    },
+    {
+      "id": "portrait.angle.headshot_eye_level",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "特写机位和眼睛齐平或略高",
+      "trigger": {
+        "when": "拍脸部特写时从下往上拍，看得到下巴底面或鼻孔",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "raiseCamera",
+        "text": "把手机抬到和对方眼睛一样高或略高一点"
+      },
+      "why": "仰拍特写会放大下巴和鼻孔；平视或略高更亲切",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "平视的特写",
+        "bad": "从下巴下方仰拍",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.angle.three_quarter",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "脸稍微侧一点更有立体感",
+      "trigger": {
+        "when": "人物正脸直对镜头，光线又很平",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方把脸转开一点（大约四分之三侧脸），眼睛再看回镜头"
+      },
+      "why": "微侧的脸能看出鼻梁和脸颊的起伏，比正脸立体",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "四分之三侧脸，眼睛看镜头",
+        "bad": "完全正脸，像证件照",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.angle.wide_closeup",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "别用超广角贴脸拍",
+      "trigger": {
+        "when": "用 0.5× 或 1× 离人很近拍特写，脸部中间被放大",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "zoom",
+        "params": {
+          "zoom": [
+            2
+          ]
+        },
+        "text": "后退两三步，切到 2× 再拍"
+      },
+      "why": "离得太近时鼻子和额头会被放大变形；退远用 2× 脸型更自然",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "退后用 2× 拍的特写",
+        "bad": "贴着脸用 1× 拍，鼻子变大",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele",
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.angle.wide_edges",
+      "category": "机位",
+      "scenes": [
+        "portrait",
+        "people_scenery"
+      ],
+      "title": "用 0.5× 时别把人放在画面边缘",
+      "trigger": {
+        "when": "超广角下有人站在画面四角或边缘",
+        "detect": "device"
+      },
+      "action": {
+        "type": "panLeft|panRight",
+        "text": "把人移到画面中间区域；合影就让大家往中间靠，或者改用 1×"
+      },
+      "why": "超广角边缘拉伸最严重，站在边上的人会被拉宽",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "0.5× 拍环境，人站在中间",
+        "bad": "0.5× 合影，最边上的人被拉宽",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.angle.keep_vertical",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "背景有建筑时手机保持竖直",
+      "trigger": {
+        "when": "背景里有建筑或门框，手机明显前倾或后仰，竖线歪成梯形",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "level",
+        "text": "让手机竖直，不要前倾后仰；想拍全身就降低机位而不是往下倾"
+      },
+      "why": "背景竖线倾斜会让整张照片看起来歪",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "背景门框的竖线是竖直的",
+        "bad": "门框向内倾成梯形",
+        "images": []
+      },
+      "sources": [
+        "s_pcc_skill"
+      ]
+    },
+    {
+      "id": "portrait.bg.merge_head",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "别让树、电线杆从头顶长出来",
+      "trigger": {
+        "when": "背景里的树干、电线杆、路灯杆正好在人物头顶后面",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "moveSideways",
+        "text": "拍摄者左右挪一两步，或者请对方横移一点，让竖线避开头部"
+      },
+      "why": "背景线条和头部重叠时，看起来像从头上长出来",
+      "priority": 5,
+      "simulable": false,
+      "examples": {
+        "good": "电线杆在人物身侧",
+        "bad": "树干从头顶正中伸出",
+        "images": []
+      },
+      "sources": [
+        "s_adorama_merge",
+        "s_toutiao_7",
+        "s_fstop_line_head"
+      ]
+    },
+    {
+      "id": "portrait.bg.line_through_neck",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "地平线和栏杆别横穿脖子",
+      "trigger": {
+        "when": "海平线、栏杆、墙线等水平线正好穿过人物的脖子或眼睛",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera|raiseCamera",
+        "text": "把机位放低或抬高一点，让这条线落在肩膀以下或头顶以上"
+      },
+      "why": "横线切过脖子像把头和身体分开",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "海平线落在腰部附近",
+        "bad": "海平线正好穿过脖子",
+        "images": []
+      },
+      "sources": [
+        "s_fstop_line_head"
+      ]
+    },
+    {
+      "id": "portrait.bg.clutter",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "背景太乱就换角度或压缩背景",
+      "trigger": {
+        "when": "人物背后有路人、垃圾桶、招牌、杂物",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "zoom",
+        "params": {
+          "zoom": [
+            2
+          ]
+        },
+        "text": "换个角度让背景干净；或者后退几步切到 2×，只留一小块背景"
+      },
+      "why": "杂乱的背景会抢走注意力",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "背景只有一片绿植",
+        "bad": "身后有路人和垃圾桶",
+        "images": []
+      },
+      "sources": [
+        "s_dps_15",
+        "s_toutiao_7"
+      ]
+    },
+    {
+      "id": "portrait.bg.bright_area",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "背景有大块亮区会抢视线",
+      "trigger": {
+        "when": "人物背后有比脸亮得多的天空、白墙或窗户",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "moveSideways",
+        "text": "换个角度让背景暗一些；换不了就点人脸测光"
+      },
+      "why": "人眼先看最亮的地方；背景比脸亮，人就成了配角，还容易拍成剪影",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "背景比脸暗一档",
+        "bad": "人站在亮窗前，脸发黑",
+        "images": []
+      },
+      "sources": [
+        "s_corel"
+      ]
+    },
+    {
+      "id": "portrait.bg.tele_separation",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "想要背景虚化：退远、用 2×、让人离背景远",
+      "trigger": {
+        "when": "背景离人很近，虚化不够，看起来平",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "zoom",
+        "params": {
+          "zoom": [
+            2
+          ]
+        },
+        "text": "请对方离背景远几步，拍摄者后退并切到 2×"
+      },
+      "why": "长焦和更远的背景距离都能让背景更虚、更简洁",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "人离树丛五六步，2× 拍摄",
+        "bad": "人贴着墙，用 1× 拍",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.bg.wall_distance",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "别让人贴着墙站",
+      "trigger": {
+        "when": "人物紧贴墙面或背景，影子落在墙上",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方离墙往前走几步"
+      },
+      "why": "拉开距离后背景有层次，也不会出现贴墙的硬影子",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "人离墙两三步",
+        "bad": "人贴墙，身后有一圈影子",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.bg.color_merge",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "衣服和背景颜色太近",
+      "trigger": {
+        "when": "人物衣服和背景颜色、亮度很接近，轮廓分不清",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "moveSideways",
+        "text": "换一个和衣服颜色有反差的背景，或换角度"
+      },
+      "why": "主体和背景要能分开，人才突出",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "白衣服配深色树丛",
+        "bad": "白衣服站在白墙前",
+        "images": []
+      },
+      "sources": [
+        "s_pcc_skill"
+      ]
+    },
+    {
+      "id": "portrait.bg.leading_lines",
+      "category": "背景",
+      "scenes": [
+        "portrait",
+        "people_scenery"
+      ],
+      "title": "用线条把视线引向人物",
+      "trigger": {
+        "when": "场景里有道路、栏杆、走廊、台阶，但人物不在线条汇聚的位置",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方站到线条汇聚的地方，或者拍摄者移到线条的起点"
+      },
+      "why": "视线会顺着线条走，线条终点放人最突出",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "人站在走廊尽头",
+        "bad": "走廊线条指向空处",
+        "images": []
+      },
+      "sources": [
+        "s_pcc_skill"
+      ]
+    },
+    {
+      "id": "portrait.bg.frame_in_frame",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "利用门框、窗框做画中画",
+      "trigger": {
+        "when": "附近有门洞、窗框、拱门、树枝可以围住人物",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "moveSideways",
+        "text": "移动机位，让门框或树枝在画面里围住人物"
+      },
+      "why": "框会把视线集中到人物身上，也增加层次",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "透过拱门拍人",
+        "bad": "拱门只露出一角",
+        "images": []
+      },
+      "sources": [
+        "s_pcc_skill"
+      ]
+    },
+    {
+      "id": "portrait.bg.foreground",
+      "category": "背景",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "加一点前景增加层次（别挡脸）",
+      "trigger": {
+        "when": "画面只有人和背景，显得平；附近有花、树叶等可作前景",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera",
+        "text": "把手机放低，让一点花或树叶虚化在画面边角，前景不要挡住脸"
+      },
+      "why": "前景、主体、背景三层会让照片更有空间感",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "下角有虚化的花",
+        "bad": "前景树枝挡住半张脸",
+        "images": []
+      },
+      "sources": [
+        "s_pcc_skill"
+      ]
+    },
+    {
+      "id": "portrait.light.backlit_face",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "逆光脸太黑：对脸测光",
+      "trigger": {
+        "when": "光源在人物身后，脸明显比背景暗",
+        "detect": "device",
+        "deviceRule": "backlit"
+      },
+      "action": {
+        "type": "meter",
+        "text": "点一下人脸测光；或者请对方转个角度，让光从侧后方来"
+      },
+      "why": "按背景测光时脸会变成剪影；对脸测光才能看清表情",
+      "priority": 5,
+      "simulable": false,
+      "examples": {
+        "good": "对脸测光，发丝透光",
+        "bad": "背景正常，脸是黑的",
+        "images": []
+      },
+      "sources": [
+        "s_corel",
+        "s_itmedia_light"
+      ]
+    },
+    {
+      "id": "portrait.light.split_face",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "避免阴阳脸",
+      "trigger": {
+        "when": "一侧脸亮、另一侧在阴影里，明暗差很大",
+        "detect": "device",
+        "deviceRule": "splitLight"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方把脸转向亮的那一侧一点，让光照到大半张脸"
+      },
+      "why": "半边脸黑半边脸亮会显得生硬；转向光就能柔和下来",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "大半张脸受光，另一侧略暗",
+        "bad": "鼻梁正好把脸分成黑白两半",
+        "images": []
+      },
+      "sources": [
+        "s_meetsmore"
+      ]
+    },
+    {
+      "id": "portrait.light.noon_top",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "正午顶光：找树荫或屋檐",
+      "trigger": {
+        "when": "太阳在头顶，眼窝和鼻子下方有深影",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方站到树荫或屋檐下的均匀阴影里，或抬起脸朝向亮处"
+      },
+      "why": "顶光会让眼睛发黑；均匀的阴影里脸更干净",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "树荫下均匀的光",
+        "bad": "正午阳光下眼窝发黑",
+        "images": []
+      },
+      "sources": [
+        "s_adobe_jp",
+        "s_meetsmore"
+      ]
+    },
+    {
+      "id": "portrait.light.dappled",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "别让斑驳光点落在脸上",
+      "trigger": {
+        "when": "树叶缝隙漏下的光斑落在脸上",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方往前或往后挪一点，到完全的阴影里，或完全在阳光里"
+      },
+      "why": "脸上的光斑像污渍，会抢走注意力",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "脸在均匀的阴影里",
+        "bad": "额头和脸颊上有几块亮斑",
+        "images": []
+      },
+      "sources": [
+        "s_adobe_jp"
+      ]
+    },
+    {
+      "id": "portrait.light.squint",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "正对强光会眯眼",
+      "trigger": {
+        "when": "人物正对着太阳，眯着眼或皱眉",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方侧过身让光从侧面来，或转到背光处再对脸测光"
+      },
+      "why": "眯眼和皱眉会毁掉表情",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "侧光下自然睁眼",
+        "bad": "正对太阳眯成一条缝",
+        "images": []
+      },
+      "sources": [
+        "s_meetsmore"
+      ]
+    },
+    {
+      "id": "portrait.light.window",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "室内用窗光：侧对窗户、靠近一点",
+      "trigger": {
+        "when": "室内拍人，窗户在旁边但人离窗远或背对窗",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方靠近窗户，身体侧对窗、脸稍微转向窗"
+      },
+      "why": "窗光是最柔和的自然光，侧对窗能拍出立体感",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "离窗一两步，脸朝窗侧",
+        "bad": "背对窗户，脸是暗的",
+        "images": []
+      },
+      "sources": [
+        "s_meetsmore"
+      ]
+    },
+    {
+      "id": "portrait.light.golden_backlight",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "傍晚逆光拍发丝光",
+      "trigger": {
+        "when": "傍晚低角度阳光，人物顺光或侧光站着",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方背对太阳，让光从身后侧打亮头发轮廓，再点脸测光"
+      },
+      "why": "低角度逆光会给头发镶一圈亮边，氛围更好",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "发丝金边，脸亮度正常",
+        "bad": "顺光平拍，没有层次",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_7",
+        "s_adobe_jp",
+        "s_itmedia_light"
+      ]
+    },
+    {
+      "id": "portrait.light.catchlight",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "让眼睛里有光",
+      "trigger": {
+        "when": "眼睛暗、没有反光点",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方把脸朝向开阔明亮的方向（天空、窗户）"
+      },
+      "why": "眼睛里的反光点（眼神光）会让人看起来有神",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "眼睛里有亮点",
+        "bad": "眼睛灰暗无光",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.pose.body_angle",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "身体侧一点更显瘦",
+      "trigger": {
+        "when": "身体和肩膀完全正对镜头",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方身体转开大约 30–45°，脸再转回镜头"
+      },
+      "why": "正对镜头时肩膀最宽；侧身能让轮廓更修长",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "侧身站，回头看镜头",
+        "bad": "正面立正",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.pose.arm_gap",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "手臂和身体之间留点空隙",
+      "trigger": {
+        "when": "手臂紧贴身体，看不出腰线",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方手叉腰、插兜或微微抬起手臂，让手臂离开身体一点"
+      },
+      "why": "手臂贴身会把手臂压宽，也挡住腰线",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "一只手插兜，手臂和腰之间有空隙",
+        "bad": "双臂紧贴身体垂下",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.pose.chin",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "下巴微微往前送",
+      "trigger": {
+        "when": "下巴后缩，出现双下巴",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方脖子稍微前伸、下巴略往下压"
+      },
+      "why": "这个动作能拉紧下颌线，避免双下巴",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "下颌线清晰",
+        "bad": "下巴缩起来挤出双下巴",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.pose.weight_shift",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "重心放在一条腿上",
+      "trigger": {
+        "when": "全身照双脚并拢、站得笔直僵硬",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方把重心放到后面那条腿，前腿放松、膝盖微弯"
+      },
+      "why": "重心偏移会让身体出现 S 形曲线，更放松自然",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "一腿承重、一腿放松",
+        "bad": "立正站姿",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.pose.hands",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "给手找点事做",
+      "trigger": {
+        "when": "双手垂着或交叠在身前，显得拘谨",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方插兜、拿个道具（咖啡、包、帽子）或整理一下头发"
+      },
+      "why": "手有动作，人就放松，照片也更像抓拍",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "手拿咖啡杯",
+        "bad": "双手僵硬地垂在两侧",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.pose.feet_forward",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "超广角下别把脚伸向镜头",
+      "trigger": {
+        "when": "用 0.5× 近距离拍全身，脚离镜头很近",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方把脚收回来，或者改用 1× 后退再拍"
+      },
+      "why": "离镜头近的部位会被放大，脚会显得很大",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "1× 拍全身，比例正常",
+        "bad": "0.5× 下脚比头还大",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto",
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.group.same_distance",
+      "category": "合影",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "合影时大家离镜头一样远",
+      "trigger": {
+        "when": "合影里有人明显站得更前，脸比别人大很多",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请大家站成一条弧线，和镜头的距离差不多"
+      },
+      "why": "离镜头近的人会被放大，弧形站位能让大家大小一致",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "弧形站位，每张脸大小相近",
+        "bad": "前排的人脸比后排大一倍",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.group.head_heights",
+      "category": "合影",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "合影头部高低错落",
+      "trigger": {
+        "when": "合影里所有人的头排成一条直线",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请高的人站后面或两边，矮的人站前面，让头部高低错开"
+      },
+      "why": "错落的头部形成三角或曲线，比一字排开更有层次",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "头部高低错开",
+        "bad": "所有人一字排开",
+        "images": []
+      },
+      "sources": [
+        "s_pcc_skill"
+      ]
+    },
+    {
+      "id": "portrait.group.blink",
+      "category": "合影",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "有人闭眼或没看镜头就再拍一张",
+      "trigger": {
+        "when": "合影里有人闭眼、转头或被挡住",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "retake",
+        "text": "提醒大家看镜头，再拍一两张"
+      },
+      "why": "人越多，越容易有人闭眼；多拍几张最保险",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "所有人都睁眼看镜头",
+        "bad": "有一个人闭着眼",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.selfie.high_angle",
+      "category": "自拍",
+      "scenes": [
+        "portrait",
+        "selfie"
+      ],
+      "title": "自拍时手机略高于眼睛",
+      "trigger": {
+        "when": "前置自拍时手机举得比下巴还低",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "raiseCamera",
+        "text": "把手机举到比眼睛略高的位置，手臂伸直"
+      },
+      "why": "从下往上自拍会放大下巴；略高的角度更显脸小",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "手机略高于眼睛",
+        "bad": "手机在胸口往上拍",
+        "images": []
+      },
+      "sources": [
+        "s_uniquephoto"
+      ]
+    },
+    {
+      "id": "portrait.selfie.arm_distance",
+      "category": "自拍",
+      "scenes": [
+        "portrait",
+        "selfie"
+      ],
+      "title": "自拍时手臂伸直，别贴脸",
+      "trigger": {
+        "when": "前置镜头离脸很近，脸部中间明显变大",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "stepBack",
+        "text": "手臂尽量伸直，让手机离脸远一点"
+      },
+      "why": "离得越近变形越明显",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "手臂伸直拍到肩膀",
+        "bad": "手机贴着脸，鼻子变大",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.pose.sitting",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "坐姿别窝着",
+      "trigger": {
+        "when": "人物坐着，背弓起来、整个人陷在椅子里",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方坐到椅子前半部分、背挺直，两腿斜放；拍摄者把手机降到对方胸口高度"
+      },
+      "why": "坐深了会显得没精神，腰腹也会堆起来",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "坐在椅子前沿，身体微微前倾",
+        "bad": "整个人靠在椅背上弓着背",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.pose.low_subject",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "对方蹲着或坐地上时，拍摄者也要放低",
+      "trigger": {
+        "when": "人物蹲着、坐在台阶或地上，拍摄者站着往下拍",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera",
+        "text": "拍摄者也蹲下，让手机和对方胸口差不多高"
+      },
+      "why": "从高处俯拍低处的人会显得又小又矮",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "蹲下平视坐在台阶上的人",
+        "bad": "站着俯拍，人缩成一团",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.pose.walking",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "走路抓拍：连拍，选两脚分开的一张",
+      "trigger": {
+        "when": "想拍走路的自然感，但只拍了一张",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "retake",
+        "text": "请对方慢慢来回走几趟，按住快门连拍，挑前腿迈出、两脚分开的那张"
+      },
+      "why": "走路时两脚分开那一刻腿最长、动作最自然；单拍很难卡准",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "前腿迈出、身体略前倾",
+        "bad": "两脚并在一起像在原地站着",
+        "images": []
+      },
+      "sources": [
+        "s_zhihu_street",
+        "s_fuji_kids"
+      ]
+    },
+    {
+      "id": "portrait.pose.look_back",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "回头看镜头时肩膀压低",
+      "trigger": {
+        "when": "人物背对或侧对镜头回头，肩膀耸起挡住下巴",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方回头时把靠近镜头的肩膀放松压低，下巴略往肩膀方向带"
+      },
+      "why": "肩膀耸起会挡住下巴和脖子，回头的线条就断了",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "回头时脖子线条完整",
+        "bad": "肩膀顶到下巴",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.pose.lean",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "靠墙或靠栏杆时只靠一侧",
+      "trigger": {
+        "when": "人物整个后背贴在墙或栏杆上",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方只用一侧肩膀或后腰轻靠，身体和墙形成一个角度"
+      },
+      "why": "整个背贴墙显得僵硬；斜靠更放松，也能拍出身体的线条",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "侧身斜靠在墙上",
+        "bad": "后背整个贴着墙",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.pose.leg_extend",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "显腿长：脚尖点地、前腿往前伸",
+      "trigger": {
+        "when": "全身照双腿直直并站，腿显得短",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方侧一点站，前腿往前伸、脚尖点地；人放在画面三分之一的位置"
+      },
+      "why": "伸出去的腿在画面里更长，侧站也更显瘦",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "前脚脚尖点地，身体微侧",
+        "bad": "双脚并拢正对镜头",
+        "images": []
+      },
+      "sources": [
+        "s_tvbs_legs"
+      ]
+    },
+    {
+      "id": "portrait.pose.candid_action",
+      "category": "姿态",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "给一个动作，代替正面立正",
+      "trigger": {
+        "when": "人物正对镜头僵硬站着，不知道做什么",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方抬头看远处、撩一下头发、整理衣领，或者边走边回头"
+      },
+      "why": "有动作就有故事感，比正面立正自然很多",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "抬头看向远处",
+        "bad": "双手下垂、正面立正",
+        "images": []
+      },
+      "sources": [
+        "s_zhihu_street"
+      ]
+    },
+    {
+      "id": "portrait.phone.dirty_lens",
+      "category": "手机",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "画面发灰、有雾：先擦镜头",
+      "trigger": {
+        "when": "逆光或有灯光时，整个画面发灰、对比很低，亮处周围有一圈雾",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "retake",
+        "text": "用衣角或镜头布擦一下镜头再拍"
+      },
+      "why": "手机镜头常沾指纹，逆光时最明显，擦干净画面马上通透",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "擦过镜头后画面清晰",
+        "bad": "整个画面像蒙了一层雾",
+        "images": []
+      },
+      "sources": [
+        "s_sina_night"
+      ]
+    },
+    {
+      "id": "portrait.phone.flare",
+      "category": "手机",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "强光直射镜头会出眩光",
+      "trigger": {
+        "when": "太阳或强灯直射镜头，画面里有彩色光斑或大片光晕",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "moveSideways",
+        "text": "换个角度，让光源在画面外或被人物、树挡住；也可以用手在镜头上方挡一下"
+      },
+      "why": "眩光会让画面发白、对比下降，光斑还可能落在脸上",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "太阳藏在人物身后，只透出一点光",
+        "bad": "太阳直对镜头，画面一片光斑",
+        "images": []
+      },
+      "sources": [
+        "s_sina_night",
+        "s_toutiao_night"
+      ]
+    },
+    {
+      "id": "portrait.phone.upside_down",
+      "category": "手机",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "显腿长：把手机倒过来拿",
+      "trigger": {
+        "when": "拍全身想显腿长，但不方便蹲很低",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera",
+        "text": "把手机上下颠倒拿，让镜头更靠近地面，略微上仰"
+      },
+      "why": "镜头位置更低，腿在画面里会被拉长",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "手机倒拿、镜头贴近膝盖高度",
+        "bad": "手机举在胸前往下拍",
+        "images": []
+      },
+      "sources": [
+        "s_tvbs_reverse"
+      ]
+    },
+    {
+      "id": "portrait.phone.glasses_glare",
+      "category": "手机",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "眼镜反光挡住眼睛",
+      "trigger": {
+        "when": "人物戴眼镜，镜片上有反光，看不清眼睛",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方头稍微低一点或侧一点，或者拍摄者换个高度"
+      },
+      "why": "镜片反光会遮住眼睛，而眼睛是人像最重要的部分",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "镜片后的眼睛清晰可见",
+        "bad": "镜片一片白光",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.phone.hand_shake",
+      "category": "手机",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "光线暗时稳住手机",
+      "trigger": {
+        "when": "室内或夜晚光线暗，手机在晃",
+        "detect": "device"
+      },
+      "action": {
+        "type": "retake",
+        "text": "双手握机、手肘夹紧身体，或把手机靠在栏杆、墙上再拍"
+      },
+      "why": "暗处快门变慢，手一抖就糊",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "靠着栏杆拍的清晰夜景人像",
+        "bad": "人脸和灯光都拖出重影",
+        "images": []
+      },
+      "sources": [
+        "s_zhihu_night",
+        "s_sina_night"
+      ]
+    },
+    {
+      "id": "portrait.moment.talk",
+      "category": "表情",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "笑容僵：边聊边拍",
+      "trigger": {
+        "when": "人物一直摆着笑，表情僵硬",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "retake",
+        "text": "和对方聊几句、开个玩笑，在对方笑出来的时候连拍"
+      },
+      "why": "说话后自然流露的笑比摆出来的笑生动",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "聊天时抓到的自然笑",
+        "bad": "咧嘴硬笑、眼睛没笑",
+        "images": []
+      },
+      "sources": [
+        "s_expert_family"
+      ]
+    },
+    {
+      "id": "portrait.moment.gaze",
+      "category": "表情",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "眼神要么看镜头，要么看明确的地方",
+      "trigger": {
+        "when": "人物眼神游离，半看镜头半看别处",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方要么直视镜头，要么看向画面里的某个东西或远方"
+      },
+      "why": "眼神方向不明确会让照片显得走神",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "直视镜头，或明确看向远处",
+        "bad": "眼睛斜瞟、没有落点",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.moment.hair_wind",
+      "category": "表情",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "风把头发吹到脸上",
+      "trigger": {
+        "when": "头发被风吹乱、挡住脸",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方转身面向风来的方向，或把头发拨到耳后"
+      },
+      "why": "面向风时头发往后飘，脸露出来",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "迎风站，头发往后飘",
+        "bad": "头发糊在脸上",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.moment.blink",
+      "category": "表情",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "单人照闭眼或半闭眼就重拍",
+      "trigger": {
+        "when": "人物闭着眼或眼睛半闭",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "retake",
+        "text": "提醒对方看镜头，再拍一张"
+      },
+      "why": "半闭的眼睛会让人看起来很累",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "眼睛自然睁开",
+        "bad": "眼睛半闭",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.detail.hair_face",
+      "category": "服装细节",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "头发别挡住眼睛",
+      "trigger": {
+        "when": "刘海或碎发遮住了眼睛或半边脸",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方把头发拨开，或者把挡眼的那侧头发别到耳后"
+      },
+      "why": "看不到眼睛，人就少了神",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "眼睛完全露出来",
+        "bad": "刘海盖住一只眼",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.detail.outfit",
+      "category": "服装细节",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "整理衣领、包带和褶皱",
+      "trigger": {
+        "when": "衣领歪了、包带拧着、衣服有大块褶皱或卷起",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方整理一下衣领和包带，把衣服拉平再拍"
+      },
+      "why": "这些小毛病放大后很显眼，拍之前花几秒就能避免",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "衣领平整、包带顺直",
+        "bad": "一边衣领翻起，包带拧成一股",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.detail.hand_items",
+      "category": "服装细节",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "手里别拿杂物",
+      "trigger": {
+        "when": "人物手里拿着手机、塑料袋、纸巾等无关东西",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方先把东西放下或收进口袋；要拿就拿能入画的道具"
+      },
+      "why": "杂物会分散注意力，也显得随意",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "空手或拿着咖啡杯",
+        "bad": "手里攥着塑料袋",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.detail.shine",
+      "category": "服装细节",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "额头和鼻子油光",
+      "trigger": {
+        "when": "额头、鼻头有明显反光的亮斑",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请对方用纸巾按一下脸，或者换到更柔和的光里"
+      },
+      "why": "脸上的油光会显得不干净，后期也难修",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "脸部肤色均匀",
+        "bad": "额头一块高光",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.light.overcast",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "阴天适合拍人，但避开灰白天空",
+      "trigger": {
+        "when": "阴天，背景有大面积灰白天空",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "aimDown",
+        "text": "镜头往下压一点，用树、墙、建筑做背景，少拍天空"
+      },
+      "why": "阴天的光很均匀，脸很好看；但灰白天空没有层次，入画越多越显沉闷",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "阴天绿植背景，脸部光线柔和",
+        "bad": "半个画面是灰白天空",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_selfie8"
+      ]
+    },
+    {
+      "id": "portrait.light.night_street",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "夜景人像：让人靠近光源",
+      "trigger": {
+        "when": "晚上拍人，脸很暗，背景灯光却很亮",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方走近路灯、橱窗或招牌灯，让光照亮脸，再点脸测光"
+      },
+      "why": "夜里环境光弱，路灯和橱窗是现成的补光",
+      "priority": 4,
+      "simulable": false,
+      "examples": {
+        "good": "人站在橱窗旁，脸被暖光照亮",
+        "bad": "脸是黑的，背景灯一片过曝",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_night",
+        "s_zhihu_night"
+      ]
+    },
+    {
+      "id": "portrait.light.mixed_color",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "冷暖光混在一起，脸一半黄一半蓝",
+      "trigger": {
+        "when": "室内暖色灯和窗外冷光同时照在脸上，两边颜色不一样",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方面向其中一种光（窗户或灯），或关掉一种灯"
+      },
+      "why": "混合色温会让肤色发脏，后期也很难调平",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "只用窗光，肤色自然",
+        "bad": "左脸偏黄、右脸偏蓝",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.light.reflector",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "借白墙或浅色地面给脸补光",
+      "trigger": {
+        "when": "脸偏暗，但附近有白墙、浅色地面或桌面",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请对方站到靠近白墙或浅色地面的地方，让反射光照亮脸"
+      },
+      "why": "浅色表面就是免费的反光板，能把阴影提亮",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "面向白墙站，脸部阴影变浅",
+        "bad": "站在深色角落里",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.light.side",
+      "category": "光线",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "侧光拍出立体感，暗部别太黑",
+      "trigger": {
+        "when": "想拍有个性的照片，光从侧面来，但暗部一片死黑",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "请对方把脸往光的方向转一点，让暗的那侧也透出一点光"
+      },
+      "why": "侧光能拍出脸部的立体感，但暗部完全黑会丢掉细节",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "一侧亮、一侧留有细节",
+        "bad": "一半脸完全看不见",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.angle.low_sky",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "背景乱时蹲低，用天空做背景",
+      "trigger": {
+        "when": "人物背后的街道杂乱，上方是干净的天空",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera",
+        "text": "蹲下，把手机放到膝盖高度，镜头上仰十几度，让天空做背景"
+      },
+      "why": "从低处仰拍能把地面的杂物排除在画面外",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "蓝天做背景的半身照",
+        "bad": "身后是招牌和垃圾桶",
+        "images": []
+      },
+      "sources": [
+        "s_zhihu_street"
+      ]
+    },
+    {
+      "id": "portrait.angle.side_curve",
+      "category": "机位",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "栏杆、台阶：站到侧面拍出纵深",
+      "trigger": {
+        "when": "人物在栏杆、台阶、长椅边，拍摄者正对着拍，画面很平",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "moveSideways",
+        "text": "拍摄者往侧面走几步、机位放低，让栏杆或台阶的线条斜着延伸"
+      },
+      "why": "斜着延伸的线条能拍出纵深感，正面拍只是一条横线",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "栏杆从近处斜着延伸到人物身后",
+        "bad": "栏杆横在人物腰部",
+        "images": []
+      },
+      "sources": [
+        "s_tvbs_legs"
+      ]
+    },
+    {
+      "id": "portrait.crop.too_far",
+      "category": "裁切",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "人太小、背景又没什么可看",
+      "trigger": {
+        "when": "人物在画面里很小，周围也没有值得交代的风景",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "stepForward",
+        "params": {
+          "zoom": [
+            2
+          ]
+        },
+        "text": "走近几步，或者切到 2×，让人至少占到画面高度的一半"
+      },
+      "why": "背景没有信息量时，人太小只会显得空",
+      "priority": 3,
+      "simulable": true,
+      "examples": {
+        "good": "半身照，人占满画面",
+        "bad": "全身照，人只占画面五分之一",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.group.big_group",
+      "category": "合影",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "人多的大合影：后退、站高一点",
+      "trigger": {
+        "when": "十人以上合影，后排的脸被前排挡住，或用 0.5× 贴近拍",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "raiseCamera",
+        "text": "后退并用 1×，站到台阶或椅子上略微俯拍，让每张脸都露出来"
+      },
+      "why": "高一点的机位能让后排露脸；离得近用超广角会让边上的人变形",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "站高俯拍，每排脸都看得见",
+        "bad": "后排只露出半张脸",
+        "images": []
+      },
+      "sources": [
+        "s_itmedia_tele"
+      ]
+    },
+    {
+      "id": "portrait.kids.eye_level",
+      "category": "小孩",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "拍小孩要蹲到孩子的眼睛高度",
+      "trigger": {
+        "when": "大人站着往下拍孩子",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "lowerCamera",
+        "text": "蹲下或跪下，让手机和孩子的眼睛一样高"
+      },
+      "why": "从大人高度往下拍，孩子会显得头大身小；平视更亲近，也能看清眼睛",
+      "priority": 5,
+      "simulable": false,
+      "examples": {
+        "good": "蹲下平视孩子",
+        "bad": "站着俯拍孩子的头顶",
+        "images": []
+      },
+      "sources": [
+        "s_photobox_kids",
+        "s_fuji_kids",
+        "s_mixbook"
+      ]
+    },
+    {
+      "id": "portrait.kids.burst_play",
+      "category": "小孩",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "孩子跑动时连拍，让他做喜欢的事",
+      "trigger": {
+        "when": "孩子坐不住、一直在动，摆拍很僵",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "retake",
+        "text": "让孩子玩他喜欢的东西或跑动，按住快门连拍，事后挑"
+      },
+      "why": "孩子在玩的时候表情最真；动起来时连拍才抓得住",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "孩子追泡泡时的笑脸",
+        "bad": "勉强站好、表情不耐烦",
+        "images": []
+      },
+      "sources": [
+        "s_fuji_kids"
+      ]
+    },
+    {
+      "id": "portrait.kids.focus_eye",
+      "category": "小孩",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "对焦在眼睛上",
+      "trigger": {
+        "when": "孩子动来动去，焦点落在背景或身体上",
+        "detect": "device+llm"
+      },
+      "action": {
+        "type": "meter",
+        "text": "点一下孩子的眼睛（离镜头近的那只）对焦"
+      },
+      "why": "眼睛清楚照片才算成功；另一只眼稍虚没关系",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "近的那只眼睛清晰",
+        "bad": "背景清楚、脸是虚的",
+        "images": []
+      },
+      "sources": [
+        "s_slr_kids"
+      ]
+    },
+    {
+      "id": "portrait.couple.interaction",
+      "category": "双人",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "双人照要有互动",
+      "trigger": {
+        "when": "两个人分开站着、各自看镜头",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectPose",
+        "text": "请两人对视、牵手、靠肩，或者边聊边走"
+      },
+      "why": "互动能拍出关系，比并排立正有感情",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "两人对视微笑",
+        "bad": "两人隔开站，各自看镜头",
+        "images": []
+      },
+      "sources": [
+        "s_expert_family"
+      ]
+    },
+    {
+      "id": "portrait.couple.height_gap",
+      "category": "双人",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "身高差太大时调整站位",
+      "trigger": {
+        "when": "两人身高差很大，头一高一低离得很远",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请高的人稍微弯腰、侧身或站低处，矮的人站前一点"
+      },
+      "why": "两张脸靠近一些，画面更紧凑",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "两张脸高度接近",
+        "bad": "一个人的头只到另一人肩膀下",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.couple.gap",
+      "category": "双人",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "两人中间别留空缝",
+      "trigger": {
+        "when": "两人之间空出一条缝，背景从中间穿过",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectMove",
+        "text": "请两人靠近一点，肩膀挨着或一前一后站"
+      },
+      "why": "中间的空隙会把画面切成两半",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "两人肩挨着肩",
+        "bad": "两人中间露出一条背景",
+        "images": []
+      },
+      "sources": []
+    },
+    {
+      "id": "portrait.selfie.face_light",
+      "category": "自拍",
+      "scenes": [
+        "portrait",
+        "selfie"
+      ],
+      "title": "自拍时面向光源",
+      "trigger": {
+        "when": "前置自拍时背对窗户或灯，脸是暗的",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "subjectTurn",
+        "text": "转过身面向窗户或亮处再拍"
+      },
+      "why": "脸朝光，肤色干净，眼睛里也有光",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "面向窗户自拍",
+        "bad": "背对窗户，脸发黑",
+        "images": []
+      },
+      "sources": [
+        "s_toutiao_selfie8"
+      ]
+    },
+    {
+      "id": "portrait.exception.symmetry_center",
+      "category": "例外",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "例外：背景对称时可以居中",
+      "trigger": {
+        "when": "背景是对称的门、走廊、建筑正立面或倒影",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "none",
+        "text": "把人放在对称轴上，不提示移到三分线"
+      },
+      "why": "对称背景配居中人物最稳，这时三分法反而会破坏对称",
+      "priority": 3,
+      "simulable": false,
+      "examples": {
+        "good": "人站在拱门正中",
+        "bad": "对称的走廊里人偏在一边",
+        "images": []
+      },
+      "sources": [
+        "s_edraw_headroom"
+      ],
+      "suppresses": [
+        "portrait.space.center_static"
+      ]
+    },
+    {
+      "id": "portrait.exception.dutch_angle",
+      "category": "例外",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "例外：明显故意斜拍时不提示水平",
+      "trigger": {
+        "when": "画面倾斜超过约 15°，并且保持稳定",
+        "detect": "device"
+      },
+      "action": {
+        "type": "none",
+        "text": "当作有意的斜构图，不提示转正"
+      },
+      "why": "大角度倾斜通常是有意营造动感；小角度倾斜才是失误",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "斜拍的街头动感照",
+        "bad": "",
+        "images": []
+      },
+      "sources": [],
+      "suppresses": [
+        "horizon"
+      ]
+    },
+    {
+      "id": "portrait.exception.silhouette",
+      "category": "例外",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "例外：故意拍剪影时不提示逆光",
+      "trigger": {
+        "when": "夕阳、窗口等强逆光，人物轮廓清楚，背景色彩好看",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "meter",
+        "text": "对着亮的天空测光，让人物变成干净的剪影；提醒人物侧身、手脚分开，轮廓才好认"
+      },
+      "why": "剪影是常见的创意拍法，这时脸黑是对的",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "夕阳下侧身的剪影",
+        "bad": "剪影里手脚贴在身上，看不出姿势",
+        "images": []
+      },
+      "sources": [],
+      "suppresses": [
+        "portrait.light.backlit_face",
+        "portrait.bg.bright_area"
+      ]
+    },
+    {
+      "id": "portrait.exception.negative_space",
+      "category": "例外",
+      "scenes": [
+        "portrait"
+      ],
+      "title": "例外：极简留白时人可以很小",
+      "trigger": {
+        "when": "背景是大面积干净的天空、海面、纯色墙",
+        "detect": "llm"
+      },
+      "action": {
+        "type": "none",
+        "text": "允许人物很小、放在画面边角，不提示走近"
+      },
+      "why": "大面积留白能营造空旷、安静的氛围",
+      "priority": 2,
+      "simulable": false,
+      "examples": {
+        "good": "大片天空下角落里的小人",
+        "bad": "",
+        "images": []
+      },
+      "sources": [
+        "s_zhihu_street"
+      ],
+      "suppresses": [
+        "portrait.crop.too_far",
+        "portrait.space.headroom_too_much"
+      ]
+    }
+  ]
+}

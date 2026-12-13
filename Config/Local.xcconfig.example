@@ -1,0 +1,9 @@
+// Copy this file to Config/Local.xcconfig and fill in your own values.
+// Local.xcconfig is ignored by git.
+
+// A bundle id nobody else uses, e.g. com.<your-name>.ComposeCoach
+PRODUCT_BUNDLE_IDENTIFIER = com.example.ComposeCoach
+
+// Your Apple developer Team ID (Xcode → Settings → Accounts, or the Personal Team shown in
+// Signing & Capabilities). Leave empty to pick the team in Xcode instead.
+DEVELOPMENT_TEAM =

@@ -1,0 +1,945 @@
+{
+ "schemaVersion": 1,
+ "scene": "people_scenery",
+ "language": "zh-Hans",
+ "sources": {
+  "s_bili_street": "https://www.bilibili.com/opus/1212210495913721861",
+  "s_douban_10": "https://douban.com/note/639285148/",
+  "s_pcc_skill": "https://github.com/erichowens/some_claude_skills (photo-composition-critic, MIT)",
+  "s_petapixel_people": "https://petapixel.com/photography-tips-for-landscapes-with-people-in-them/",
+  "s_softbank_comp": "https://www.softbank.jp/sbnews/entry/20231129_03",
+  "s_softbank_pro": "https://www.softbank.jp/sbnews/entry/20231221_01",
+  "s_thepaper_fg": "https://www.thepaper.cn/newsDetail_forward_32087186",
+  "s_toutiao_scenic": "https://www.toutiao.com/zixun/7542738068449757223",
+  "s_toutiao_smallman": "https://www.toutiao.com/zixun/7535278227456165914",
+  "s_zhihu_landscape": "https://www.zhihu.com/tardis/jm/ans/2053586469546209474",
+  "s_zhihu_scenery": "https://www.zhihu.com/tardis/jm/ans/2033581130906083762",
+  "s_zhihu_travel": "https://www.zhihu.com/tardis/jm/ans/2044178058714800444",
+  "s_zol_lead": "https://dcdv.zol.com.cn/95/955546.html"
+ },
+ "cards": [
+  {
+   "id": "people_scenery.ratio.decide",
+   "category": "人景比例",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "先决定谁是主角：人大还是景大",
+   "trigger": {
+    "when": "人和风景各占一半左右，看不出想突出哪个",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|stepForward",
+    "text": "想突出风景就后退，让人只占画面高度的五分之一左右；想突出人就走近拍半身"
+   },
+   "why": "主次不清的照片两边都不出彩；先定主角，再决定人占多大",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "人占画面高度约 1/5，大片山海",
+    "bad": "人和景各占一半，哪个都不完整",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_scenic",
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.ratio.small_person_thirds",
+   "category": "位置",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "景大人小时，人放在三分线上",
+   "trigger": {
+    "when": "人很小，却站在画面正中央",
+    "detect": "device+llm"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头往左或往右移一点，把人放到左或右三分线上，把风景让出来"
+   },
+   "why": "人偏一侧，风景才有完整的展开空间，画面有呼吸感",
+   "priority": 3,
+   "simulable": true,
+   "examples": {
+    "good": "人在右三分线，左边是大片海面",
+    "bad": "小小的人正好在画面中心",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel",
+    "s_toutiao_smallman"
+   ]
+  },
+  {
+   "id": "people_scenery.position.face_space",
+   "category": "位置",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "人看向或走向的一侧要留空",
+   "trigger": {
+    "when": "人看向或走向画面边缘，面前几乎没有空间",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight",
+    "text": "镜头往人面朝的方向移一点，让前方留出空间"
+   },
+   "why": "视线和动作前方留白，画面才顺；反过来像要撞出画框",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "人朝右看，右侧留出大片空间",
+    "bad": "人朝右走，鼻尖快贴到右边框",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "people_scenery.horizon.through_neck",
+   "category": "地平线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "地平线别穿过脖子或头",
+   "trigger": {
+    "when": "海平线、栏杆、屋檐等横线正好横穿人的脖子或头部",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera|raiseCamera",
+    "text": "放低或抬高手机，让横线落在肩膀以下或头顶以上"
+   },
+   "why": "横线切过脖子像把头切下来，是风景人像最常见的硬伤",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "海平线落在人的腰部",
+    "bad": "海平线从脖子穿过",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10",
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.horizon.level",
+   "category": "地平线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "海平线、地平线要平",
+   "trigger": {
+    "when": "手机倾斜，海平线或地平线是斜的",
+    "detect": "device",
+    "deviceRule": "horizon"
+   },
+   "action": {
+    "type": "level",
+    "text": "把手机转正，让地平线和画面上下边平行"
+   },
+   "why": "水面和地平线最容易看出歪，歪了整张照片都不稳",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "people_scenery.horizon.center",
+   "category": "地平线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "地平线别切在画面正中",
+   "trigger": {
+    "when": "地平线正好把画面上下平分（不是对称或倒影场景）",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "aimUp|aimDown",
+    "text": "天空好看就把地平线压到下三分之一，地面好看就抬到上三分之一"
+   },
+   "why": "一半一半显得犹豫；给更有看头的部分更多空间",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "people_scenery.landmark.blocked",
+   "category": "背景",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "别挡住地标的关键部分",
+   "trigger": {
+    "when": "人正好挡住了塔尖、门洞、招牌等地标最认得出的部分",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "subjectMove|moveSideways",
+    "text": "请对方往旁边站一点，或你横移一步，让地标完整露出来"
+   },
+   "why": "到此一游照的意义就是认出是哪里；挡住地标等于白拍",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.landmark.cut",
+   "category": "背景",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "地标别被画面切掉一半",
+   "trigger": {
+    "when": "背景里的地标或主景被画面边缘切掉一部分",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 0.5
+    },
+    "text": "后退几步，或者换 0.5× 把地标完整拍进来"
+   },
+   "why": "被切掉一半的地标看起来像失误，交代不清地点",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.ultrawide.edge",
+   "category": "镜头",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "0.5× 广角时，人别站在画面边缘",
+   "trigger": {
+    "when": "用 0.5× 拍，人站在画面左右边缘附近",
+    "detect": "device",
+    "deviceRule": "ultrawideEdge"
+   },
+   "action": {
+    "type": "subjectMove",
+    "text": "请对方往画面中间站，或者换回 1×"
+   },
+   "why": "超广角边缘拉伸最明显，人会被拉宽变形",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_scenic"
+   ]
+  },
+  {
+   "id": "people_scenery.ultrawide.close",
+   "category": "镜头",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "0.5× 别离人太近",
+   "trigger": {
+    "when": "用 0.5× 且离人很近（脸在画面里比较大）",
+    "detect": "device",
+    "deviceRule": "ultrawideClose"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 1
+    },
+    "text": "离远一点再拍，或者换回 1×"
+   },
+   "why": "超广角近拍会头大腿短、脸变形",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.camera.fullbody_height",
+   "category": "机位",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "拍全身时手机放在腰到胸口的高度",
+   "trigger": {
+    "when": "拍全身照时手机从眼睛高度往下拍，人显得头大腿短",
+    "detect": "device+llm",
+    "deviceRule": "fullBodyLookDown"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "把手机放低到腰和胸口之间，手机保持竖直"
+   },
+   "why": "从高处往下拍会压缩下半身，低一点的机位显腿长",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.camera.legs",
+   "category": "机位",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "想显腿长：机位低、脚贴近底边",
+   "trigger": {
+    "when": "全身照里脚离底边很远，或人显得矮",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "蹲低一点，让脚靠近画面底边，手机稍微仰一点点"
+   },
+   "why": "低机位轻微仰拍会拉长腿部，脚靠近底边比例更好",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_scenery"
+   ]
+  },
+  {
+   "id": "people_scenery.crop.feet",
+   "category": "裁切",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "全身照别切脚",
+   "trigger": {
+    "when": "拍全身，但脚被底边切掉",
+    "detect": "device",
+    "deviceRule": "feetCut,ankleEdge"
+   },
+   "action": {
+    "type": "stepBack",
+    "text": "后退一步，让脚完整入画"
+   },
+   "why": "差一点就是全身照，切掉脚最显眼",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.background.pole",
+   "category": "背景",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "头上别长出电线杆、树枝",
+   "trigger": {
+    "when": "背景里的电线杆、树干、路灯正好从人的头顶冒出来",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "你横移半步，或请对方挪一点，让杆子离开头顶"
+   },
+   "why": "背景竖线和头重叠，看起来像从头上长出来",
+   "priority": 5,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.background.crowd",
+   "category": "背景",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "避开背景里的人群",
+   "trigger": {
+    "when": "人物身后有很多游客、路人",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "aimUp|moveSideways|zoom",
+    "text": "换个角度避开人群；或者稍微放低手机往上拍，用天空和树做背景"
+   },
+   "why": "杂乱的路人会抢走注意力，也让照片显得像游客照",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.background.edge_junk",
+   "category": "背景",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "清掉画面边缘的杂物",
+   "trigger": {
+    "when": "画面边缘有垃圾桶、指示牌、半个路人、半辆车",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "panLeft|panRight|stepForward",
+    "text": "镜头稍微移开，或者走近一点把它们挤出画面"
+   },
+   "why": "边缘的杂物会把视线往外拉",
+   "priority": 3,
+   "simulable": true,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "people_scenery.compress.far_view",
+   "category": "镜头",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "远处的山或塔太小：退后用 2×",
+   "trigger": {
+    "when": "远处的山、塔、建筑在画面里很小，显得遥远",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "你和对方都后退几步，再用 2× 拍，远景会显得更大更近"
+   },
+   "why": "长一点的焦距会压缩空间，让背景和人更紧凑",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_bili_street",
+    "s_zhihu_landscape"
+   ]
+  },
+  {
+   "id": "people_scenery.light.backlit_face",
+   "category": "光线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "逆光脸黑：点脸测光",
+   "trigger": {
+    "when": "人背对亮处，脸很暗",
+    "detect": "device",
+    "deviceRule": "backlit"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下脸测光；天空变亮一点没关系"
+   },
+   "why": "人像照片里脸看不清是最大的问题",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_scenic"
+   ]
+  },
+  {
+   "id": "people_scenery.light.noon",
+   "category": "光线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "正午顶光：躲到阴影里拍",
+   "trigger": {
+    "when": "阳光从正上方照，眼窝和鼻子下面有很重的影子",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "subjectMove",
+    "text": "请对方站到树荫或屋檐下，背景仍然保留阳光下的风景"
+   },
+   "why": "顶光让眼睛发黑；阴影里光线柔和，脸干净",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.light.person_in_light",
+   "category": "光线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "景大人小时，人要站在光里",
+   "trigger": {
+    "when": "画面有明有暗，人却站在暗处",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "subjectMove",
+    "text": "请对方挪到有阳光照到的位置"
+   },
+   "why": "人很小的时候，站在亮处才看得见；明暗对比也让画面更好看",
+   "priority": 4,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman"
+   ]
+  },
+  {
+   "id": "people_scenery.color.blend",
+   "category": "背景",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "衣服别和背景同色",
+   "trigger": {
+    "when": "人的衣服颜色和背景几乎一样，人融进了背景",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways|subjectMove",
+    "text": "换一个颜色反差大的背景，比如绿衣服别站在树丛前"
+   },
+   "why": "颜色拉开，人才跳得出来",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_petapixel_people"
+   ]
+  },
+  {
+   "id": "people_scenery.orientation.tall",
+   "category": "构图",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "人加高的景物用竖构图",
+   "trigger": {
+    "when": "横着拍人和高塔、瀑布、大树，景物上下被切掉",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "switchOrientation",
+    "text": "把手机竖过来拍"
+   },
+   "why": "竖构图能同时装下人和高的景物",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_pcc_skill"
+   ]
+  },
+  {
+   "id": "people_scenery.depth.foreground",
+   "category": "层次",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "蹲低一点，加点前景",
+   "trigger": {
+    "when": "画面很平，只有人和远景，没有近处的东西",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "蹲低一点，让前面的花草或石头进入画面下沿"
+   },
+   "why": "前景、人、远景三层叠起来更有纵深",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman",
+    "s_thepaper_fg"
+   ]
+  },
+  {
+   "id": "people_scenery.leading.path",
+   "category": "层次",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "让小路或栈道把视线引向人",
+   "trigger": {
+    "when": "场景里有路、栈道、河岸，但没有指向人",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "moveSideways",
+    "text": "挪到小路的延长线上，让路从画面下角伸向人"
+   },
+   "why": "线条会把观众的视线自然带到主角身上",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman",
+    "s_zol_lead"
+   ]
+  },
+  {
+   "id": "people_scenery.frame.natural",
+   "category": "层次",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "用门洞、树枝做画框",
+   "trigger": {
+    "when": "附近有拱门、窗口、垂下的树枝可以利用",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepBack|moveSideways",
+    "text": "后退或横移，让门洞或树枝框住人和风景"
+   },
+   "why": "天然画框把视线收拢到中间的人身上",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman"
+   ]
+  },
+  {
+   "id": "people_scenery.back_view",
+   "category": "姿态",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "不想露脸就拍背影，看向风景",
+   "trigger": {
+    "when": "人正对镜头表情僵硬，或想要更有故事感的画面",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "subjectTurn",
+    "text": "请对方转身看向远处的风景"
+   },
+   "why": "背影把观众的视线和人的视线一起带进风景",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_scenery"
+   ]
+  },
+  {
+   "id": "people_scenery.pose.interact",
+   "category": "姿态",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "和环境互动，别站桩",
+   "trigger": {
+    "when": "人双手下垂、正对镜头站在正中，像证件照",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "subjectPose",
+    "text": "请对方扶栏杆、往前走两步或看向远方"
+   },
+   "why": "和环境有互动，人和景才连在一起",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_scenery"
+   ]
+  },
+  {
+   "id": "people_scenery.scale.tiny",
+   "category": "人景比例",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "人小到看不出来",
+   "trigger": {
+    "when": "人在画面里只有几个像素，几乎找不到（看起来不是刻意的景大人小）",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "stepForward|zoom",
+    "params": {
+     "zoom": 2
+    },
+    "text": "走近一点或用 2×，让人至少能看清轮廓"
+   },
+   "why": "主角找不到，画面就失去了焦点",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_smallman"
+   ]
+  },
+  {
+   "id": "people_scenery.sky.blown",
+   "category": "光线",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "天空过曝发白",
+   "trigger": {
+    "when": "天空大片过曝，看不出云",
+    "detect": "device",
+    "deviceRule": "overexposed"
+   },
+   "action": {
+    "type": "meter",
+    "text": "点一下天空测光，再把人提亮一点；或者换个角度少拍天空"
+   },
+   "why": "过曝的天空没有细节，看起来像白纸",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_douban_10"
+   ]
+  },
+  {
+   "id": "people_scenery.group.landmark",
+   "category": "合影",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "景点合影：站成弧形，别挡景",
+   "trigger": {
+    "when": "多人站成一排把背景挡住大半",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "subjectMove",
+    "text": "请大家站成浅弧形，中间留出背景"
+   },
+   "why": "人墙挡住背景，合影就看不出在哪里",
+   "priority": 3,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_zhihu_travel"
+   ]
+  },
+  {
+   "id": "people_scenery.reflection.water",
+   "category": "构图",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "水面倒影：低机位贴近水面",
+   "trigger": {
+    "when": "前面有平静的水面或水坑能映出人和风景",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "lowerCamera",
+    "text": "把手机放低贴近水面，让倒影更完整"
+   },
+   "why": "低机位让倒影更大、更对称",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_comp"
+   ]
+  },
+  {
+   "id": "people_scenery.exception.silhouette",
+   "category": "例外",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "例外：刻意的逆光剪影",
+   "trigger": {
+    "when": "日落或强逆光下，人是刻意拍成黑色剪影的",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "保持剪影，别为了提亮脸把天空拍白"
+   },
+   "why": "剪影是效果，不是曝光失误",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_toutiao_scenic"
+   ],
+   "suppresses": [
+    "people_scenery.light.backlit_face"
+   ]
+  },
+  {
+   "id": "people_scenery.exception.symmetry",
+   "category": "例外",
+   "scenes": [
+    "people_scenery"
+   ],
+   "title": "例外：对称场景人站正中",
+   "trigger": {
+    "when": "建筑、步道或倒影是左右对称的",
+    "detect": "llm"
+   },
+   "action": {
+    "type": "none",
+    "text": "人可以站在正中，地平线也可以居中"
+   },
+   "why": "对称场景居中反而最稳",
+   "priority": 2,
+   "simulable": false,
+   "examples": {
+    "good": "",
+    "bad": "",
+    "images": []
+   },
+   "sources": [
+    "s_softbank_pro"
+   ],
+   "suppresses": [
+    "people_scenery.ratio.small_person_thirds",
+    "people_scenery.horizon.center"
+   ]
+  }
+ ]
+}
